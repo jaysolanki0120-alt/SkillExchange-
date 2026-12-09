@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "./api";
 import Sidebar from "./Sidebar";
@@ -28,16 +27,13 @@ function Requests() {
     const [sendingUnblockRequest, setSendingUnblockRequest] = useState(false);
     const [unblockMessageStatus, setUnblockMessageStatus] = useState("");
 
-    useEffect(() => {
+    // LOAD REQUESTS
+    const loadRequests = useCallback(async () => {
         if (!storedUser) {
             navigate("/login");
             return;
         }
 
-        loadRequests();
-    }, [navigate]);
-
-    const loadRequests = async () => {
         try {
             setLoading(true);
 
@@ -72,16 +68,18 @@ function Requests() {
 
             const response = await API.get("/requests");
             setRequests(response.data || []);
-
         } catch (error) {
             console.log("Requests Error:", error);
         } finally {
             setLoading(false);
         }
-    };
+    }, [storedUser, navigate]);
 
-    // Accept or reject a received request.
-    // Both actions remain available for every request status.
+    useEffect(() => {
+        loadRequests();
+    }, [loadRequests]);
+
+    // ACCEPT OR REJECT REQUEST
     const updateRequest = async (id, status) => {
         const action = status === "accepted" ? "accept" : "reject";
 
@@ -111,7 +109,6 @@ function Requests() {
             }
 
             await loadRequests();
-
         } catch (error) {
             console.log("Update Request Error:", error);
 
@@ -122,7 +119,7 @@ function Requests() {
         }
     };
 
-    // Send unblock request to Admin
+    // SEND UNBLOCK REQUEST
     const handleSendUnblockRequest = async () => {
         if (!unblockMessage.trim()) {
             setUnblockMessageStatus("Please enter a message.");
@@ -144,7 +141,6 @@ function Requests() {
             setUnblockMessageStatus(
                 "Your unblock request has been sent to the administrator."
             );
-
         } catch (error) {
             console.log("Unblock Request Error:", error);
 
@@ -152,22 +148,24 @@ function Requests() {
                 error.response?.data?.message ||
                 "Unable to send unblock request."
             );
-
         } finally {
             setSendingUnblockRequest(false);
         }
     };
 
+    // LOGOUT
     const handleLogout = () => {
         localStorage.removeItem("user");
         localStorage.removeItem("blockReason");
         navigate("/login");
     };
 
+    // LOADING SCREEN
     if (loading) {
         return (
             <div className="dashboard-page">
                 <Sidebar />
+
                 <main className="dashboard-main">
                     <div
                         style={{
@@ -464,7 +462,7 @@ function Requests() {
                                     </div>
                                 )}
 
-                                {/* RECEIVED REQUEST: ALWAYS SHOW BOTH BUTTONS */}
+                                {/* RECEIVED REQUEST ACTIONS */}
                                 {activeTab === "received" && (
                                     <div className="request-actions">
                                         <button

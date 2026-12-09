@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "./api";
 import Sidebar from "./Sidebar";
@@ -26,17 +25,13 @@ function MySkills() {
 
     const user = JSON.parse(localStorage.getItem("user"));
 
-    useEffect(() => {
+    // LOAD MY SKILLS
+    const loadMySkills = useCallback(async () => {
         if (!user) {
             navigate("/login");
             return;
         }
 
-        loadMySkills();
-    }, []);
-
-    // LOAD MY SKILLS
-    const loadMySkills = async () => {
         try {
             setLoading(true);
 
@@ -49,13 +44,16 @@ function MySkills() {
             );
 
             setSkills(mySkills);
-
         } catch (error) {
             console.log("Error loading skills:", error);
         } finally {
             setLoading(false);
         }
-    };
+    }, [user, navigate]);
+
+    useEffect(() => {
+        loadMySkills();
+    }, [loadMySkills]);
 
     // OPEN EDIT FORM
     const handleEdit = (skill) => {
@@ -133,7 +131,6 @@ function MySkills() {
             alert("Skill updated successfully!");
 
             closeEditForm();
-
         } catch (error) {
             console.log("Error updating skill:", error);
 
@@ -164,7 +161,6 @@ function MySkills() {
                     (skill) => skill._id !== id
                 )
             );
-
         } catch (error) {
             console.log("Error deleting skill:", error);
 

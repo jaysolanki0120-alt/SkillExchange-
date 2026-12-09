@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "./api";
 import Sidebar from "./Sidebar";
@@ -15,16 +15,12 @@ function Learning() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    useEffect(() => {
+    const loadLearningContent = useCallback(async () => {
         if (!user) {
             navigate("/login");
             return;
         }
 
-        loadLearningContent();
-    }, []);
-
-    const loadLearningContent = async () => {
         try {
             setLoading(true);
             setError("");
@@ -44,48 +40,53 @@ function Learning() {
                 (request) =>
                     request.status === "accepted" &&
                     request.fromEmail?.toLowerCase() ===
-                    user.email?.toLowerCase()
+                        user.email?.toLowerCase()
             );
 
             // Find the original skill for each accepted request
-            const myLearning = acceptedRequests.map((request) => {
-                const skill = allSkills.find(
-                    (item) =>
-                        item.ownerEmail?.toLowerCase() ===
-                            request.toEmail?.toLowerCase() &&
-                        item.name?.toLowerCase() ===
-                            request.skillWanted?.toLowerCase()
-                );
+            const myLearning = acceptedRequests
+                .map((request) => {
+                    const skill = allSkills.find(
+                        (item) =>
+                            item.ownerEmail?.toLowerCase() ===
+                                request.toEmail?.toLowerCase() &&
+                            item.name?.toLowerCase() ===
+                                request.skillWanted?.toLowerCase()
+                    );
 
-                if (!skill) {
-                    return null;
-                }
+                    if (!skill) {
+                        return null;
+                    }
 
-                return {
-                    ...skill,
-                    requestId: request._id
-                };
-            }).filter(Boolean);
+                    return {
+                        ...skill,
+                        requestId: request._id
+                    };
+                })
+                .filter(Boolean);
 
             setLearningContent(myLearning);
-
         } catch (error) {
             console.log("Error loading learning content:", error);
+
             setError(
                 error.response?.data?.message ||
-                "Unable to load your learning content. Please try again."
+                    "Unable to load your learning content. Please try again."
             );
         } finally {
             setLoading(false);
         }
-    };
+    }, [user, navigate]);
+
+    useEffect(() => {
+        loadLearningContent();
+    }, [loadLearningContent]);
 
     return (
         <div className="learning-page">
             <Sidebar />
 
             <main className="dashboard-main">
-
                 <div className="learning-header">
                     <p className="learning-label">LEARNING</p>
 
@@ -126,7 +127,6 @@ function Learning() {
 
                 {!loading && !error && learningContent.length > 0 && (
                     <div className="learning-grid">
-
                         {learningContent.map((content) => (
                             <div
                                 className="learning-card"
@@ -197,18 +197,17 @@ function Learning() {
                                     </div>
                                 )}
 
-                                {!content.videoUrl && !content.contentUrl && (
-                                    <p className="learning-description">
-                                        The owner has not added any learning
-                                        links for this skill.
-                                    </p>
-                                )}
+                                {!content.videoUrl &&
+                                    !content.contentUrl && (
+                                        <p className="learning-description">
+                                            The owner has not added any
+                                            learning links for this skill.
+                                        </p>
+                                    )}
                             </div>
                         ))}
-
                     </div>
                 )}
-
             </main>
         </div>
     );
