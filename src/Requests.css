@@ -1,0 +1,951 @@
+/* =========================================
+   REQUESTS PAGE
+========================================= */
+
+.requests-page {
+    min-height: 100vh;
+    background: #eef2ff;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.requests-page .dashboard-main {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 48px 5%;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.requests-header {
+    margin-bottom: 30px;
+}
+
+.requests-label {
+    margin: 0 0 8px;
+
+    color: #3157d5;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+}
+
+.requests-header h1 {
+    margin: 0 0 8px;
+
+    color: #172033;
+
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.requests-header > p:last-child {
+    margin: 0;
+
+    color: #667085;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   REQUEST TABS
+========================================= */
+
+.request-tabs {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 30px;
+}
+
+
+.request-tab {
+    min-height: 82px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 16px 20px;
+
+    border: 1px solid #e4e7ec;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    color: #172033;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.request-tab:hover {
+    transform: translateY(-2px);
+
+    border-color: #cbd5f5;
+
+    box-shadow:
+        0 10px 25px rgba(23, 32, 51, 0.08);
+}
+
+
+.request-tab.active {
+    background: #3157d5;
+
+    border-color: #3157d5;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 10px 25px rgba(49, 87, 213, 0.22);
+}
+
+
+.request-tab-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: #eaf0ff;
+
+    font-size: 18px;
+}
+
+
+.request-tab.active .request-tab-icon {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+
+.request-tab-content {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+.request-tab-content strong {
+    font-size: 13px;
+    font-weight: 750;
+}
+
+
+.request-tab-content small {
+    color: #667085;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+.request-tab.active
+.request-tab-content small {
+    color: #dfe6ff;
+}
+
+
+/* =========================================
+   REQUEST LIST
+========================================= */
+
+.requests-list {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* =========================================
+   REQUEST CARD
+========================================= */
+
+.request-card {
+    position: relative;
+
+    padding: 24px;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 18px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 8px 25px rgba(23, 32, 51, 0.05);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.request-card:hover {
+    transform: translateY(-3px);
+
+    border-color: #d5dcf4;
+
+    box-shadow:
+        0 16px 35px rgba(23, 32, 51, 0.09);
+}
+
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.request-card-top {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+
+.request-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: #eaf0ff;
+
+    font-size: 18px;
+}
+
+
+/* =========================================
+   REQUEST STATUS
+========================================= */
+
+.request-status {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.7px;
+}
+
+
+.request-status.pending {
+    background: #fff4df;
+
+    color: #b76b00;
+}
+
+
+.request-status.accepted {
+    background: #eaf8f0;
+
+    color: #18864b;
+}
+
+
+.request-status.rejected {
+    background: #fff0ee;
+
+    color: #d64545;
+}
+
+
+/* =========================================
+   SKILL TITLE
+========================================= */
+
+.request-card h2 {
+    margin: 0 0 8px;
+
+    color: #172033;
+
+    font-size: 21px;
+    line-height: 1.3;
+
+    font-weight: 800;
+}
+
+
+/* =========================================
+   SKILL OFFERED
+========================================= */
+
+.request-skill-offered {
+    margin: 0 0 20px;
+
+    color: #667085;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   REQUEST PERSON
+========================================= */
+
+.request-person {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 14px 15px;
+
+    margin-bottom: 16px;
+
+    background: #f8f9fc;
+
+    border: 1px solid #eef0f4;
+
+    border-radius: 11px;
+}
+
+
+.request-person span {
+    color: #8995aa;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+.request-person strong {
+    max-width: 60%;
+
+    color: #3157d5;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.request-message {
+    margin: 0 0 18px;
+
+    padding: 13px 15px;
+
+    background: #fafbff;
+
+    border-left: 3px solid #3157d5;
+
+    border-radius: 0 9px 9px 0;
+
+    color: #667085;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    font-style: italic;
+}
+
+
+/* =========================================
+   REQUEST ACTIONS
+========================================= */
+
+.request-actions {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #eef0f4;
+}
+
+
+.request-actions button {
+    height: 42px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================
+   ACCEPT BUTTON
+========================================= */
+
+.accept-button {
+    border: 1px solid #3157d5;
+
+    background: #3157d5;
+
+    color: #ffffff;
+}
+
+
+.accept-button:hover {
+    background: #2648bf;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 7px 16px rgba(49, 87, 213, 0.2);
+}
+
+
+/* =========================================
+   REJECT BUTTON
+========================================= */
+
+.reject-button {
+    border: 1px solid #ffd5cd;
+
+    background: #fff5f2;
+
+    color: #d84e3e;
+}
+
+
+.reject-button:hover {
+    background: #ffebe7;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   EMPTY / LOADING MESSAGE
+========================================= */
+
+.requests-message {
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 40px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow:
+        0 8px 25px rgba(23, 32, 51, 0.04);
+}
+
+
+.requests-empty-icon {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    border-radius: 18px;
+
+    background: #eaf0ff;
+
+    font-size: 25px;
+}
+
+
+.requests-message h2 {
+    margin: 0 0 8px;
+
+    color: #172033;
+
+    font-size: 20px;
+
+    font-weight: 800;
+}
+
+
+.requests-message p {
+    max-width: 450px;
+
+    margin: 0;
+
+    color: #667085;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   BLOCKED ACCOUNT PAGE
+========================================= */
+
+.blocked-dashboard-main {
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 50px;
+
+    background: #eef2ff;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BLOCKED ACCOUNT CARD
+========================================= */
+
+.blocked-account-box {
+    width: min(650px, 90%);
+
+    padding: 52px 55px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 24px;
+
+    text-align: center;
+
+    box-shadow:
+        0 25px 60px rgba(23, 32, 51, 0.12);
+}
+
+
+/* =========================================
+   TOP GRADIENT LINE
+========================================= */
+
+.blocked-account-box::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 6px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #3157d5,
+            #ff8a4c
+        );
+}
+
+
+/* =========================================
+   BLOCKED ICON
+========================================= */
+
+.blocked-account-icon {
+    width: 76px;
+    height: 76px;
+
+    margin: 5px auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #fff1eb;
+
+    border: 8px solid #fff8f5;
+
+    font-size: 30px;
+
+    box-shadow:
+        0 10px 25px rgba(255, 138, 76, 0.16);
+}
+
+
+/* =========================================
+   ACCOUNT RESTRICTED LABEL
+========================================= */
+
+.blocked-account-label {
+    margin: 0 0 12px;
+
+    color: #ff6b35;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   BLOCKED HEADING
+========================================= */
+
+.blocked-account-box h1 {
+    max-width: 500px;
+
+    margin: 0 auto 18px;
+
+    color: #172033;
+
+    font-size: 30px;
+
+    line-height: 1.25;
+
+    font-weight: 800;
+}
+
+
+/* =========================================
+   BLOCKED DESCRIPTION
+========================================= */
+
+.blocked-account-box p:not(
+    .blocked-account-label
+) {
+    max-width: 500px;
+
+    margin: 0 auto 12px;
+
+    color: #667085;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   LAST BLOCKED MESSAGE
+========================================= */
+
+.blocked-account-box p:last-of-type {
+    margin-bottom: 28px;
+
+    padding: 14px 18px;
+
+    background: #f7f8fc;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   BLOCKED LOGOUT BUTTON
+========================================= */
+
+.blocked-logout-button {
+    min-width: 145px;
+
+    height: 46px;
+
+    padding: 0 28px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #3157d5;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.blocked-logout-button:hover {
+    background: #2648bf;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 24px rgba(49, 87, 213, 0.25);
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 950px) {
+
+    .requests-list {
+        grid-template-columns: 1fr;
+    }
+
+    .request-tabs {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .requests-page .dashboard-main {
+        padding: 32px 20px;
+    }
+
+
+    .requests-header h1 {
+        font-size: 27px;
+    }
+
+
+    .request-card {
+        padding: 20px;
+    }
+
+
+    .request-person {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 7px;
+    }
+
+
+    .request-person strong {
+        max-width: 100%;
+
+        text-align: left;
+    }
+
+
+    .request-actions {
+        grid-template-columns: 1fr;
+    }
+
+
+    .blocked-dashboard-main {
+        padding: 30px 20px;
+    }
+
+
+    .blocked-account-box {
+        width: 100%;
+
+        padding: 42px 25px;
+
+        border-radius: 20px;
+    }
+
+
+    .blocked-account-icon {
+        width: 68px;
+        height: 68px;
+
+        font-size: 26px;
+    }
+
+
+    .blocked-account-box h1 {
+        font-size: 24px;
+    }
+
+
+    .blocked-account-box p:not(
+        .blocked-account-label
+    ) {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 450px) {
+
+    .requests-page .dashboard-main {
+        padding: 25px 15px;
+    }
+
+
+    .requests-header h1 {
+        font-size: 24px;
+    }
+
+
+    .request-tab {
+        padding: 14px;
+    }
+
+
+    .request-card h2 {
+        font-size: 19px;
+    }
+
+
+    .blocked-account-box {
+        padding: 38px 20px;
+    }
+
+
+    .blocked-account-box h1 {
+        font-size: 22px;
+    }
+
+}
+/* Improve learning form width and alignment */
+.provide-learning-form {
+    width: 100%;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.provide-learning-form textarea,
+.provide-learning-form select {
+    max-width: 100%;
+}
+
+@media (min-width: 1200px) {
+    .provide-learning-form {
+        padding: 32px !important;
+    }
+}
+
+/* Improve learning form width and alignment */
+.provide-learning-form {
+    width: 100%;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.provide-learning-form textarea,
+.provide-learning-form select {
+    max-width: 100%;
+}
+
+@media (min-width: 1200px) {
+    .provide-learning-form {
+        padding: 32px !important;
+    }
+}

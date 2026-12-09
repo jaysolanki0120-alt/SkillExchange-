@@ -1,0 +1,122 @@
+
+.shared-admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 30px 20px 22px;
+    background: #172033;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    font-family: inherit;
+}
+
+.shared-admin-logo {
+    padding: 0 12px 30px;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.shared-admin-title {
+    margin: 30px 12px 20px;
+    color: #8995aa;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.shared-admin-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.shared-admin-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    color: #c7ceda;
+    text-decoration: none !important;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.shared-admin-link span {
+    width: 25px;
+    min-width: 25px;
+    font-size: 17px;
+    text-align: center;
+}
+
+.shared-admin-link:hover {
+    background: rgba(255,255,255,0.07);
+    color: #ffffff;
+}
+
+.shared-admin-link.active {
+    background: #3157d5;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(49,87,213,0.25);
+}
+
+.shared-admin-bottom {
+    margin-top: auto;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.shared-admin-website {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    color: #aeb8c9;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.shared-admin-website:hover {
+    color: #ffffff;
+}
+
+.shared-admin-logout {
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid rgba(255,120,120,0.35);
+    border-radius: 12px;
+    background: rgba(255,100,100,0.08);
+    color: #ff8a80;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.shared-admin-logout:hover {
+    background: #d94b4b;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .shared-admin-sidebar {
+        width: 210px;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}

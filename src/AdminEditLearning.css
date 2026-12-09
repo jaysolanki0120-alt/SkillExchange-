@@ -1,0 +1,397 @@
+.admin-edit-learning-page {
+    min-height: 100vh;
+    background: #eef2ff;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.admin-edit-learning-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 245px;
+    min-height: 100vh;
+    padding: 30px 18px 22px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: #172033;
+    box-shadow: 8px 0 30px rgba(23, 32, 51, 0.15);
+    z-index: 1000;
+}
+
+.admin-edit-learning-logo {
+    padding: 0 12px 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.admin-edit-learning-logo span {
+    display: block;
+    margin-top: 7px;
+    color: #ff8a4c;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.admin-edit-learning-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 28px;
+}
+
+.admin-edit-learning-menu button {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #c7ceda;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-edit-learning-menu button span {
+    width: 23px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.admin-edit-learning-menu button:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
+.admin-edit-learning-menu button.active {
+    background: #3157d5;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(49, 87, 213, 0.25);
+}
+
+/* =========================
+   SIDEBAR BOTTOM
+========================= */
+
+.admin-edit-learning-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-edit-learning-bottom button {
+    width: 100%;
+    min-height: 45px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #aeb8c9;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    padding: 0 13px;
+    cursor: pointer;
+}
+
+.admin-edit-learning-bottom button:hover {
+    color: #ffffff;
+}
+
+.admin-edit-learning-bottom .admin-edit-learning-logout {
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    background: rgba(239, 68, 68, 0.08);
+    color: #f87171;
+    text-align: center;
+}
+
+.admin-edit-learning-bottom .admin-edit-learning-logout:hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.admin-edit-learning-main {
+    margin-left: 245px;
+    min-height: 100vh;
+    padding: 40px 5%;
+    box-sizing: border-box;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.admin-edit-learning-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.admin-edit-learning-header p {
+    margin: 0 0 7px;
+    color: #3157d5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.admin-edit-learning-header h1 {
+    margin: 0 0 8px;
+    color: #172033;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.admin-edit-learning-header span {
+    color: #667085;
+    font-size: 13px;
+}
+
+.admin-edit-back-button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #d9def0;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #3157d5;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-edit-back-button:hover {
+    border-color: #3157d5;
+    background: #eaf0ff;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.admin-edit-learning-form {
+    max-width: 850px;
+}
+
+.admin-edit-form-section {
+    margin-bottom: 20px;
+    padding: 25px;
+    border: 1px solid #e4e7ec;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(23, 32, 51, 0.05);
+}
+
+.admin-edit-form-section h2 {
+    margin: 0 0 6px;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.admin-edit-form-section > p {
+    margin: 0 0 22px;
+    color: #667085;
+    font-size: 12px;
+}
+
+.admin-edit-form-section label {
+    display: block;
+    margin: 0 0 7px;
+    color: #172033;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-edit-form-section input,
+.admin-edit-form-section textarea,
+.admin-edit-form-section select {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 18px;
+    border: 1px solid #e4e7ec;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #172033;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.admin-edit-form-section input,
+.admin-edit-form-section select {
+    height: 46px;
+    padding: 0 13px;
+}
+
+.admin-edit-form-section textarea {
+    min-height: 115px;
+    padding: 12px 13px;
+    resize: vertical;
+}
+
+.admin-edit-form-section input:focus,
+.admin-edit-form-section textarea:focus,
+.admin-edit-form-section select:focus {
+    border-color: #3157d5;
+    box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.10);
+}
+
+.admin-edit-form-section input::placeholder,
+.admin-edit-form-section textarea::placeholder {
+    color: #98a2b3;
+}
+
+.admin-edit-form-section small {
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 4px;
+    color: #98a2b3;
+    font-size: 10px;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.admin-edit-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-bottom: 30px;
+}
+
+.admin-edit-form-actions button {
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-edit-cancel {
+    border: 1px solid #d9def0;
+    background: #ffffff;
+    color: #667085;
+}
+
+.admin-edit-cancel:hover {
+    background: #f4f6fb;
+    color: #172033;
+}
+
+.admin-edit-save {
+    border: none;
+    background: #3157d5;
+    color: #ffffff;
+}
+
+.admin-edit-save:hover {
+    background: #2648bf;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(49, 87, 213, 0.20);
+}
+
+.admin-edit-save:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.admin-edit-loading {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    color: #172033;
+}
+
+.admin-edit-loading div {
+    margin-bottom: 12px;
+    font-size: 40px;
+}
+
+.admin-edit-loading h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 750px) {
+
+    .admin-edit-learning-sidebar {
+        width: 210px;
+    }
+
+    .admin-edit-learning-main {
+        margin-left: 210px;
+        padding: 30px 20px;
+    }
+
+    .admin-edit-learning-header {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-edit-learning-sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .admin-edit-learning-main {
+        margin-left: 0;
+    }
+
+    .admin-edit-form-section {
+        padding: 20px;
+    }
+
+    .admin-edit-form-actions {
+        flex-direction: column;
+    }
+
+    .admin-edit-form-actions button {
+        width: 100%;
+    }
+}

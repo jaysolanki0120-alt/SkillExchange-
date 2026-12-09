@@ -1,0 +1,415 @@
+/* =========================================
+   LOGIN PAGE
+   ========================================= */
+
+.login-page {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px 20px;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(49, 87, 213, 0.30),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(255, 138, 76, 0.20),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #0d1529 0%,
+            #17295a 55%,
+            #3157d5 100%
+        );
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative circles */
+
+.login-page::before {
+    content: "";
+
+    position: absolute;
+
+    width: 380px;
+    height: 380px;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50%;
+
+    top: -170px;
+    right: -100px;
+}
+
+.login-page::after {
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    border: 1px solid rgba(255, 138, 76, 0.16);
+
+    border-radius: 50%;
+
+    bottom: -130px;
+    left: -100px;
+}
+
+/* =========================================
+   LOGIN CARD
+   ========================================= */
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 42px;
+
+    background: rgba(255, 255, 255, 0.98);
+
+    border: 1px solid rgba(255, 255, 255, 0.40);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.25);
+
+    position: relative;
+    z-index: 2;
+
+    animation: loginCardAppear 0.5s ease;
+}
+
+@keyframes loginCardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Top gradient line */
+
+.login-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 35px;
+    right: 35px;
+
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #3157d5,
+        #ff8a4c
+    );
+
+    border-radius: 0 0 10px 10px;
+}
+
+/* =========================================
+   BRAND
+   ========================================= */
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #172033;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    margin-bottom: 38px;
+}
+
+.login-brand::before {
+    content: "✦";
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf0ff;
+
+    color: #3157d5;
+
+    border-radius: 11px;
+
+    font-size: 19px;
+}
+
+/* =========================================
+   BACK TO WEBSITE
+   ========================================= */
+
+.back-website {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #667085;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    margin-bottom: 28px;
+
+    transition: all 0.3s ease;
+}
+
+.back-website::before {
+    content: "←";
+
+    font-size: 16px;
+
+    transition: transform 0.3s ease;
+}
+
+.back-website:hover {
+    color: #3157d5;
+}
+
+.back-website:hover::before {
+    transform: translateX(-3px);
+}
+
+/* =========================================
+   HEADING
+   ========================================= */
+
+.login-label {
+    color: #ff8a4c;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2.5px;
+
+    margin: 0 0 10px;
+}
+
+.login-card h1 {
+    color: #172033;
+
+    font-size: 34px;
+
+    line-height: 1.2;
+
+    margin: 0 0 12px;
+
+    font-weight: 800;
+}
+
+.login-description {
+    color: #667085;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   FORM
+   ========================================= */
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-card label {
+    color: #344054;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.login-card input {
+    width: 100%;
+
+    padding: 14px 15px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid #d5dbea;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    font-size: 14px;
+
+    color: #172033;
+
+    background: #f8f9fd;
+
+    transition: all 0.3s ease;
+}
+
+.login-card input::placeholder {
+    color: #98a2b3;
+}
+
+.login-card input:hover {
+    border-color: #aebbe0;
+}
+
+.login-card input:focus {
+    background: #ffffff;
+
+    border-color: #3157d5;
+
+    box-shadow:
+        0 0 0 4px rgba(49, 87, 213, 0.10);
+}
+
+/* =========================================
+   LOGIN BUTTON
+   ========================================= */
+
+.login-card button {
+    width: 100%;
+
+    border: none;
+
+    padding: 14px;
+
+    margin-top: 5px;
+
+    background: linear-gradient(
+        135deg,
+        #3157d5,
+        #4268df
+    );
+
+    color: #ffffff;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 24px rgba(49, 87, 213, 0.22);
+
+    transition: all 0.3s ease;
+}
+
+.login-card button:hover {
+    background: linear-gradient(
+        135deg,
+        #2648bf,
+        #3157d5
+    );
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 30px rgba(49, 87, 213, 0.30);
+}
+
+.login-card button:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   REGISTER TEXT
+   ========================================= */
+
+.register-text {
+    text-align: center;
+
+    color: #667085;
+
+    font-size: 13px;
+
+    margin: 25px 0 0;
+
+    padding-top: 22px;
+
+    border-top: 1px solid #eaecf0;
+}
+
+.register-text a {
+    color: #3157d5;
+
+    text-decoration: none;
+
+    font-weight: 750;
+
+    transition: color 0.3s ease;
+}
+
+.register-text a:hover {
+    color: #ff8a4c;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 500px) {
+
+    .login-page {
+        padding: 30px 16px;
+    }
+
+    .login-card {
+        padding: 32px 25px;
+        border-radius: 18px;
+    }
+
+    .login-card h1 {
+        font-size: 28px;
+    }
+
+    .login-brand {
+        margin-bottom: 32px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .login-card {
+        padding: 28px 20px;
+    }
+
+    .login-card h1 {
+        font-size: 25px;
+    }
+}

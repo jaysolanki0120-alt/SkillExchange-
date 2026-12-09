@@ -1,0 +1,718 @@
+/* =========================================
+   ADMIN UNBLOCK REQUESTS PAGE
+========================================= */
+
+.admin-unblock-page {
+    min-height: 100vh;
+    background: #eef2ff;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.admin-unblock-sidebar {
+    width: 245px;
+    min-height: 100vh;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    background: #172033;
+
+    padding: 30px 18px 22px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 1000;
+
+    box-shadow:
+        8px 0 30px rgba(0, 0, 0, 0.12);
+}
+
+
+.admin-unblock-logo {
+    padding: 0 12px 28px;
+
+    color: #ffffff;
+
+    font-size: 23px;
+    font-weight: 800;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.09);
+}
+
+
+.admin-unblock-title {
+    margin:
+        27px 12px 14px;
+
+    color: #8995aa;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.7px;
+}
+
+
+/* =========================================
+   SIDEBAR MENU
+========================================= */
+
+.admin-unblock-menu {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+
+.admin-unblock-menu button {
+    width: 100%;
+    min-height: 47px;
+
+    border: none;
+    border-radius: 11px;
+
+    padding: 0 13px;
+
+    background: transparent;
+
+    color: #c7ceda;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    transition: 0.2s ease;
+}
+
+
+.admin-unblock-menu button span {
+    width: 25px;
+    height: 25px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 15px;
+}
+
+
+.admin-unblock-menu button:hover {
+    background:
+        rgba(255, 255, 255, 0.07);
+
+    color: #ffffff;
+
+    transform: translateX(2px);
+}
+
+
+.admin-unblock-menu button.active {
+    background: #3157d5;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 8px 20px
+        rgba(49, 87, 213, 0.28);
+}
+
+
+.admin-unblock-menu button.active:hover {
+    transform: none;
+}
+
+
+/* =========================================
+   SIDEBAR BOTTOM
+========================================= */
+
+.admin-unblock-sidebar-bottom {
+    margin-top: auto;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.09);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.admin-unblock-sidebar-bottom button {
+    border: none;
+
+    background: transparent;
+
+    color: #aeb8c9;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    padding: 10px 13px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    border-radius: 10px;
+}
+
+
+.admin-unblock-sidebar-bottom button:hover {
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    color: #ffffff;
+}
+
+
+.admin-unblock-sidebar-bottom
+.admin-unblock-logout {
+    min-height: 47px;
+
+    border:
+        1px solid rgba(255, 92, 92, 0.35);
+
+    background:
+        rgba(255, 92, 92, 0.08);
+
+    color: #ff8585;
+
+    text-align: center;
+}
+
+
+.admin-unblock-sidebar-bottom
+.admin-unblock-logout:hover {
+    background: #ef4444;
+
+    border-color: #ef4444;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.admin-unblock-main {
+    margin-left: 245px;
+
+    min-height: 100vh;
+
+    padding: 48px 5%;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.admin-unblock-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 35px;
+}
+
+
+.admin-unblock-header p {
+    margin: 0 0 8px;
+
+    color: #3157d5;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+
+.admin-unblock-header h1 {
+    margin: 0 0 10px;
+
+    color: #172033;
+
+    font-size: 34px;
+    font-weight: 800;
+}
+
+
+.admin-unblock-header span {
+    color: #667085;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+.admin-unblock-refresh {
+    min-height: 44px;
+
+    padding: 0 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #3157d5;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.admin-unblock-refresh:hover {
+    background: #2648bf;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.admin-unblock-summary {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 220px));
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+}
+
+
+.admin-unblock-stat {
+    background: #ffffff;
+
+    border:
+        1px solid #e4e7ec;
+
+    border-radius: 14px;
+
+    padding: 20px 22px;
+
+    box-shadow:
+        0 6px 18px
+        rgba(23, 32, 51, 0.05);
+}
+
+
+.admin-unblock-stat span {
+    display: block;
+
+    color: #667085;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+
+.admin-unblock-stat strong {
+    display: block;
+
+    color: #172033;
+
+    font-size: 28px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   REQUEST LIST
+========================================= */
+
+.admin-unblock-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+/* =========================================
+   REQUEST CARD
+========================================= */
+
+.admin-unblock-card {
+    background: #ffffff;
+
+    border:
+        1px solid #e4e7ec;
+
+    border-radius: 16px;
+
+    padding: 24px;
+
+    box-shadow:
+        0 7px 22px
+        rgba(23, 32, 51, 0.06);
+
+    transition: 0.2s ease;
+}
+
+
+.admin-unblock-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 28px
+        rgba(23, 32, 51, 0.09);
+}
+
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.admin-unblock-card-top {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 20px;
+
+    border-bottom:
+        1px solid #e4e7ec;
+}
+
+
+.admin-unblock-user {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+}
+
+
+.admin-unblock-avatar {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 12px;
+
+    background: #eaf0ff;
+
+    color: #3157d5;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
+.admin-unblock-user h3 {
+    margin: 0 0 5px;
+
+    color: #172033;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+.admin-unblock-user span {
+    color: #8995aa;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.admin-unblock-status {
+    padding: 7px 13px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    text-transform: capitalize;
+}
+
+
+.admin-unblock-status.pending {
+    background: #fff4e8;
+
+    color: #d97706;
+}
+
+
+.admin-unblock-status.approved {
+    background: #eaf7ef;
+
+    color: #15803d;
+}
+
+
+.admin-unblock-status.rejected {
+    background: #fff0f0;
+
+    color: #dc2626;
+}
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.admin-unblock-message {
+    margin-top: 20px;
+
+    padding: 18px;
+
+    background: #f8faff;
+
+    border:
+        1px solid #e4e7ec;
+
+    border-radius: 12px;
+}
+
+
+.admin-unblock-message span {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #3157d5;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+}
+
+
+.admin-unblock-message p {
+    margin: 0;
+
+    color: #667085;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    word-break: break-word;
+}
+
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.admin-unblock-card-footer {
+    margin-top: 18px;
+
+    padding-top: 17px;
+
+    border-top:
+        1px solid #e4e7ec;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    font-size: 12px;
+}
+
+
+.admin-unblock-card-footer span {
+    color: #8995aa;
+}
+
+
+.admin-unblock-card-footer strong {
+    color: #172033;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   EMPTY / LOADING
+========================================= */
+
+.admin-unblock-empty {
+    min-height: 300px;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e4e7ec;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    color: #667085;
+}
+
+
+.admin-unblock-empty > div {
+    font-size: 42px;
+
+    margin-bottom: 10px;
+}
+
+
+.admin-unblock-empty h2 {
+    margin: 0 0 8px;
+
+    color: #172033;
+
+    font-size: 20px;
+}
+
+
+.admin-unblock-empty p {
+    margin: 0;
+
+    color: #8995aa;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .admin-unblock-sidebar {
+        width: 220px;
+    }
+
+    .admin-unblock-main {
+        margin-left: 220px;
+
+        padding: 40px 4%;
+    }
+
+    .admin-unblock-summary {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .admin-unblock-sidebar {
+        position: relative;
+
+        width: 100%;
+        min-height: auto;
+
+        padding: 20px;
+    }
+
+    .admin-unblock-main {
+        margin-left: 0;
+
+        padding: 30px 20px;
+    }
+
+    .admin-unblock-header {
+        flex-direction: column;
+    }
+
+    .admin-unblock-header h1 {
+        font-size: 28px;
+    }
+
+    .admin-unblock-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-unblock-card-top {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .admin-unblock-card-footer {
+        flex-direction: column;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .admin-unblock-main {
+        padding: 25px 15px;
+    }
+
+    .admin-unblock-card {
+        padding: 18px;
+    }
+
+    .admin-unblock-header h1 {
+        font-size: 24px;
+    }
+}

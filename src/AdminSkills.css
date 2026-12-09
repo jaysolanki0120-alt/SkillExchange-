@@ -1,0 +1,1416 @@
+/* =========================================
+   ADMIN SKILLS PAGE
+========================================= */
+
+.admin-skills-page {
+    min-height: 100vh;
+    background: #eef2ff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.admin-skills-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 245px;
+    min-height: 100vh;
+
+    padding: 32px 18px 24px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #172033;
+
+    box-shadow: 8px 0 30px rgba(23, 32, 51, 0.15);
+
+    z-index: 1000;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.admin-skills-logo {
+    padding: 0 12px 27px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+
+    color: #ffffff;
+
+    font-size: 23px;
+    font-weight: 800;
+
+    letter-spacing: -0.3px;
+}
+
+.admin-skills-logo span {
+    display: block;
+
+    margin-top: 8px;
+
+    color: #ff8a4c;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+}
+
+
+/* =========================================
+   SIDEBAR MENU
+========================================= */
+
+.admin-skills-menu {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-top: 30px;
+}
+
+.admin-skills-menu button {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 0 15px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: transparent;
+
+    color: #c7ceda;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.admin-skills-menu button span {
+    width: 25px;
+
+    text-align: center;
+
+    font-size: 17px;
+}
+
+.admin-skills-menu button:hover {
+    background: rgba(255, 255, 255, 0.07);
+
+    color: #ffffff;
+
+    transform: translateX(2px);
+}
+
+.admin-skills-menu button.active {
+    background: #3157d5;
+
+    color: #ffffff;
+
+    box-shadow: 0 8px 22px rgba(49, 87, 213, 0.30);
+}
+
+.admin-skills-menu button.active:hover {
+    transform: none;
+
+    background: #3157d5;
+}
+
+
+/* =========================================
+   SIDEBAR BOTTOM
+========================================= */
+
+.admin-skills-bottom {
+    margin-top: auto;
+
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 11px;
+}
+
+.admin-skills-bottom > button {
+    width: 100%;
+    min-height: 48px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #aeb8c9;
+
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-align: left;
+
+    padding: 0 14px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.admin-skills-bottom > button:hover {
+    color: #ffffff;
+}
+
+.admin-skills-bottom .admin-skills-logout {
+    border: 1px solid rgba(239, 68, 68, 0.45);
+
+    background: rgba(239, 68, 68, 0.08);
+
+    color: #f87171;
+
+    text-align: center;
+
+    padding: 0;
+}
+
+.admin-skills-bottom .admin-skills-logout:hover {
+    background: #ef4444;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.admin-skills-main {
+    margin-left: 245px;
+
+    min-height: 100vh;
+
+    padding: 48px 5%;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.admin-skills-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 30px;
+}
+
+.admin-skills-header p {
+    margin: 0 0 9px;
+
+    color: #3157d5;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+}
+
+.admin-skills-header h1 {
+    margin: 0;
+
+    color: #172033;
+
+    font-size: 36px;
+
+    line-height: 1.15;
+
+    font-weight: 800;
+
+    letter-spacing: -0.6px;
+}
+
+.admin-skills-header span {
+    display: block;
+
+    margin-top: 10px;
+
+    color: #667085;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   ADD SKILL BUTTON
+========================================= */
+
+.admin-add-skill-button {
+    min-width: 155px;
+
+    height: 46px;
+
+    padding: 0 18px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #3157d5;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 7px 18px rgba(49, 87, 213, 0.22);
+
+    transition: all 0.2s ease;
+}
+
+.admin-add-skill-button:hover {
+    background: #2648bf;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 10px 22px rgba(49, 87, 213, 0.28);
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.admin-skills-search {
+    width: 100%;
+
+    min-height: 52px;
+
+    margin-bottom: 24px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 17px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 18px rgba(23, 32, 51, 0.05);
+}
+
+.admin-skills-search span {
+    font-size: 16px;
+}
+
+.admin-skills-search input {
+    flex: 1;
+
+    height: 50px;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #172033;
+
+    font-family: inherit;
+
+    font-size: 13px;
+}
+
+.admin-skills-search input::placeholder {
+    color: #98a2b3;
+}
+
+
+/* =========================================
+   SKILL FORM
+========================================= */
+
+.admin-skill-form {
+    margin-bottom: 28px;
+
+    padding: 30px;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 16px;
+
+    box-shadow: 0 10px 30px rgba(23, 32, 51, 0.07);
+}
+
+.admin-skill-form-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.admin-skill-form-header p {
+    margin: 0 0 7px;
+
+    color: #3157d5;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.6px;
+}
+
+.admin-skill-form-header h2 {
+    margin: 0;
+
+    color: #172033;
+
+    font-size: 23px;
+
+    font-weight: 800;
+}
+
+.admin-skill-close {
+    width: 36px;
+    height: 36px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #f5f7fa;
+
+    color: #667085;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.admin-skill-close:hover {
+    background: #fff0f0;
+
+    color: #d83a3a;
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.admin-skill-form-group {
+    margin-bottom: 19px;
+}
+
+.admin-skill-form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #172033;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.admin-skill-form-group input,
+.admin-skill-form-group select,
+.admin-skill-form-group textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #172033;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.admin-skill-form-group input,
+.admin-skill-form-group select {
+    height: 45px;
+
+    padding: 0 13px;
+}
+
+.admin-skill-form-group textarea {
+    min-height: 115px;
+
+    padding: 12px 13px;
+
+    resize: vertical;
+}
+
+.admin-skill-form-group input:focus,
+.admin-skill-form-group select:focus,
+.admin-skill-form-group textarea:focus {
+    border-color: #3157d5;
+
+    box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.10);
+}
+
+.admin-skill-form-group input::placeholder,
+.admin-skill-form-group textarea::placeholder {
+    color: #98a2b3;
+}
+
+
+/* =========================================
+   FORM BUTTONS
+========================================= */
+
+.admin-skill-form-buttons {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.admin-skill-cancel,
+.admin-skill-save {
+    min-width: 110px;
+
+    height: 43px;
+
+    padding: 0 18px;
+
+    border-radius: 9px;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.admin-skill-cancel {
+    border: 1px solid #e4e7ec;
+
+    background: #ffffff;
+
+    color: #667085;
+}
+
+.admin-skill-cancel:hover {
+    background: #f7f8fa;
+
+    color: #172033;
+}
+
+.admin-skill-save {
+    border: none;
+
+    background: #3157d5;
+
+    color: #ffffff;
+}
+
+.admin-skill-save:hover {
+    background: #2648bf;
+}
+
+.admin-skill-save:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   TABLE WRAPPER
+========================================= */
+
+.admin-skills-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 16px;
+
+    box-shadow: 0 7px 22px rgba(23, 32, 51, 0.06);
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+.admin-skills-table {
+    width: 100%;
+
+    min-width: 1050px;
+
+    border-collapse: collapse;
+}
+
+.admin-skills-table thead {
+    background: #f8f9fc;
+}
+
+.admin-skills-table th {
+    padding: 16px 18px;
+
+    border-bottom: 1px solid #e4e7ec;
+
+    color: #667085;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    text-align: left;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+}
+
+.admin-skills-table td {
+    padding: 17px 18px;
+
+    border-bottom: 1px solid #f0f1f4;
+
+    vertical-align: middle;
+}
+
+.admin-skills-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.admin-skills-table tbody tr:hover {
+    background: #fafbff;
+}
+
+.admin-skills-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   SKILL NAME
+========================================= */
+
+.admin-skill-name strong {
+    color: #172033;
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================
+   CATEGORY
+========================================= */
+
+.admin-skill-category {
+    display: inline-flex;
+
+    padding: 6px 10px;
+
+    border-radius: 7px;
+
+    background: #eaf0ff;
+
+    color: #3157d5;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   LEVEL
+========================================= */
+
+.admin-skill-level {
+    display: inline-flex;
+
+    padding: 6px 10px;
+
+    border-radius: 7px;
+
+    background: #fff4e9;
+
+    color: #d97706;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   OWNER
+========================================= */
+
+.admin-skill-owner {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.admin-skill-owner strong {
+    color: #172033;
+
+    font-size: 11px;
+
+    font-weight: 800;
+}
+
+.admin-skill-owner span {
+    color: #667085;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   DESCRIPTION
+   NO WEBKIT LINE CLAMP
+========================================= */
+
+.admin-skill-description {
+    width: 210px;
+
+    margin: 0;
+
+    color: #667085;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.admin-skill-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+
+/* =========================================
+   EDIT BUTTON
+   ONLY ADMIN SKILLS
+========================================= */
+
+.admin-skill-edit {
+    min-width: 78px;
+
+    height: 35px;
+
+    padding: 0 10px;
+
+    border: 1px solid #cbd5f5;
+
+    border-radius: 8px;
+
+    background: #eaf0ff;
+
+    color: #3157d5;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.admin-skill-edit:hover {
+    background: #3157d5;
+
+    border-color: #3157d5;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   DELETE BUTTON
+========================================= */
+
+.admin-skill-delete {
+    min-width: 82px;
+
+    height: 35px;
+
+    padding: 0 10px;
+
+    border: 1px solid #f2c2c2;
+
+    border-radius: 8px;
+
+    background: #fff0f0;
+
+    color: #d83a3a;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.admin-skill-delete:hover {
+    background: #d83a3a;
+
+    border-color: #d83a3a;
+
+    color: #ffffff;
+}
+
+.admin-skill-delete:disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.admin-skills-message {
+    min-height: 350px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 16px;
+
+    box-shadow: 0 7px 22px rgba(23, 32, 51, 0.06);
+}
+
+.admin-skills-message > div {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 15px;
+
+    border-radius: 50%;
+
+    background: #eaf0ff;
+
+    font-size: 25px;
+}
+
+.admin-skills-message h2 {
+    margin: 0;
+
+    color: #172033;
+
+    font-size: 20px;
+
+    font-weight: 800;
+}
+
+.admin-skills-message p {
+    margin: 8px 0 0;
+
+    color: #667085;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   TABLE EMPTY / NO RESULTS
+========================================= */
+
+.admin-skills-empty {
+    padding: 55px 20px;
+
+    text-align: center;
+
+    color: #667085;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   STATUS / ERROR MESSAGE
+========================================= */
+
+.admin-skills-error {
+    margin-bottom: 20px;
+
+    padding: 13px 16px;
+
+    border: 1px solid #f2c2c2;
+
+    border-radius: 9px;
+
+    background: #fff0f0;
+
+    color: #c53030;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.admin-skills-success {
+    margin-bottom: 20px;
+
+    padding: 13px 16px;
+
+    border: 1px solid #b7e4c7;
+
+    border-radius: 9px;
+
+    background: #f0fff4;
+
+    color: #237a3b;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   URL / LINK TEXT
+========================================= */
+
+.admin-skill-url {
+    display: inline-block;
+
+    max-width: 150px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    color: #3157d5;
+
+    font-size: 10px;
+
+    text-decoration: none;
+}
+
+.admin-skill-url:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   RESPONSIVE - 1200px
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .admin-skills-main {
+        padding: 40px 3%;
+    }
+
+    .admin-skills-header h1 {
+        font-size: 32px;
+    }
+
+    .admin-skills-table {
+        min-width: 1000px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - 900px
+========================================= */
+
+@media (max-width: 900px) {
+
+    .admin-skills-sidebar {
+        width: 210px;
+    }
+
+    .admin-skills-main {
+        margin-left: 210px;
+
+        padding: 35px 25px;
+    }
+
+    .admin-skills-header {
+        flex-direction: column;
+    }
+
+    .admin-add-skill-button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - 700px
+========================================= */
+
+@media (max-width: 700px) {
+
+    .admin-skills-sidebar {
+        position: relative;
+
+        width: 100%;
+        min-height: auto;
+
+        padding: 20px;
+    }
+
+    .admin-skills-menu {
+        margin-top: 20px;
+    }
+
+    .admin-skills-bottom {
+        margin-top: 20px;
+    }
+
+    .admin-skills-main {
+        margin-left: 0;
+
+        padding: 30px 18px;
+    }
+
+    .admin-skills-header h1 {
+        font-size: 28px;
+    }
+
+    .admin-skills-header span {
+        font-size: 13px;
+    }
+
+    .admin-skill-form {
+        padding: 20px;
+    }
+
+    .admin-skill-form-buttons {
+        flex-direction: column;
+    }
+
+    .admin-skill-cancel,
+    .admin-skill-save {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - 480px
+========================================= */
+
+@media (max-width: 480px) {
+
+    .admin-skills-main {
+        padding: 25px 14px;
+    }
+
+    .admin-skills-header h1 {
+        font-size: 24px;
+    }
+
+    .admin-skills-header p {
+        font-size: 10px;
+    }
+
+    .admin-skills-search {
+        min-height: 48px;
+    }
+
+    .admin-skills-search input {
+        height: 46px;
+
+        font-size: 12px;
+    }
+
+    .admin-skill-form {
+        padding: 17px;
+    }
+
+    .admin-skill-form-header h2 {
+        font-size: 19px;
+    }
+
+    .admin-skills-table {
+        min-width: 950px;
+    }
+}
+/* =========================================
+   ADMIN SKILLS SIDEBAR ONLY
+   OLD ADMIN SIDEBAR STYLE
+========================================= */
+
+.admin-skills-sidebar {
+    width: 245px !important;
+    min-height: 100vh !important;
+
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+
+    background: #172033 !important;
+
+    padding: 30px 18px 22px !important;
+
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    z-index: 1000 !important;
+
+    box-shadow:
+        8px 0 30px rgba(0, 0, 0, 0.12) !important;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.admin-skills-logo {
+    padding: 0 12px 28px !important;
+
+    color: #ffffff !important;
+
+    font-size: 21px !important;
+    font-weight: 800 !important;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+
+/* =========================================
+   ADMIN PANEL TITLE
+========================================= */
+
+.admin-skills-logo span {
+    display: block !important;
+
+    margin-top: 27px !important;
+
+    color: #8995aa !important;
+
+    font-size: 10px !important;
+    font-weight: 800 !important;
+
+    letter-spacing: 1.7px !important;
+}
+
+
+/* =========================================
+   MENU
+========================================= */
+
+.admin-skills-menu {
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 5px !important;
+}
+
+
+.admin-skills-menu button {
+    width: 100% !important;
+    min-height: 47px !important;
+
+    border: none !important;
+    border-radius: 11px !important;
+
+    padding: 0 13px !important;
+
+    background: transparent !important;
+
+    color: #c7ceda !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+
+    font-family: inherit !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    cursor: pointer !important;
+
+    text-align: left !important;
+
+    transition: 0.2s ease !important;
+}
+
+
+.admin-skills-menu button span {
+    width: 25px !important;
+    height: 25px !important;
+
+    flex-shrink: 0 !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    font-size: 15px !important;
+}
+
+
+.admin-skills-menu button:hover {
+    background:
+        rgba(255, 255, 255, 0.07) !important;
+
+    color: #ffffff !important;
+
+    transform: translateX(2px) !important;
+}
+
+
+/* =========================================
+   ACTIVE BUTTON
+========================================= */
+
+.admin-skills-menu button.active {
+    background: #3157d5 !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 8px 20px
+        rgba(49, 87, 213, 0.28) !important;
+}
+
+
+.admin-skills-menu button.active:hover {
+    background: #3157d5 !important;
+
+    color: #ffffff !important;
+
+    transform: none !important;
+}
+
+
+/* =========================================
+   BOTTOM
+========================================= */
+
+.admin-skills-bottom {
+    margin-top: auto !important;
+
+    padding-top: 20px !important;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.09) !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 12px !important;
+}
+
+
+.admin-skills-bottom button {
+    width: 100% !important;
+
+    border: none !important;
+
+    background: transparent !important;
+
+    color: #aeb8c9 !important;
+
+    padding: 10px 13px !important;
+
+    font-family: inherit !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    text-align: left !important;
+
+    cursor: pointer !important;
+
+    border-radius: 10px !important;
+
+    transition: 0.2s ease !important;
+}
+
+
+.admin-skills-bottom button:hover {
+    background:
+        rgba(255, 255, 255, 0.06) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+.admin-skills-bottom
+.admin-skills-logout {
+    min-height: 47px !important;
+
+    border:
+        1px solid rgba(255, 92, 92, 0.35) !important;
+
+    border-radius: 10px !important;
+
+    background:
+        rgba(255, 92, 92, 0.08) !important;
+
+    color: #ff8585 !important;
+
+    text-align: center !important;
+}
+
+
+.admin-skills-bottom
+.admin-skills-logout:hover {
+    background: #ef4444 !important;
+
+    border-color: #ef4444 !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .admin-skills-sidebar {
+        width: 220px !important;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .admin-skills-sidebar {
+        position: relative !important;
+
+        width: 100% !important;
+
+        min-height: auto !important;
+
+        padding: 20px !important;
+    }
+}

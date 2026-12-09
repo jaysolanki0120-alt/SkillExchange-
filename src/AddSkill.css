@@ -1,0 +1,270 @@
+/* =========================
+   ADD SKILL PAGE
+========================= */
+
+.add-skill-page {
+    min-height: 100vh;
+    background: #eef2ff;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.add-skill-header {
+    margin-bottom: 30px;
+}
+
+.add-skill-label {
+    margin: 0 0 8px;
+
+    color: #3157d5;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.add-skill-header h1 {
+    margin: 0 0 8px;
+
+    color: #172033;
+
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.add-skill-header > p:last-child {
+    margin: 0;
+
+    color: #667085;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   FORM CARD
+========================= */
+
+.add-skill-card {
+    max-width: 850px;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 16px;
+
+    padding: 30px;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 8px 25px rgba(23, 32, 51, 0.05);
+}
+
+
+/* =========================
+   FORM GROUP
+========================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #172033;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #172033;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+
+.form-group input {
+    height: 46px;
+}
+
+
+.form-group select {
+    height: 46px;
+
+    cursor: pointer;
+}
+
+
+.form-group textarea {
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   FOCUS
+========================= */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #3157d5;
+
+    box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.10);
+}
+
+
+/* =========================
+   PLACEHOLDER
+========================= */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #98a2b3;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.form-buttons {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 30px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid #e4e7ec;
+}
+
+
+.cancel-button,
+.save-skill-button {
+    min-height: 44px;
+
+    padding: 0 20px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.cancel-button {
+    border: 1px solid #e4e7ec;
+
+    background: #ffffff;
+
+    color: #667085;
+}
+
+
+.cancel-button:hover {
+    background: #f8f9fc;
+
+    color: #172033;
+}
+
+
+.save-skill-button {
+    border: 1px solid #3157d5;
+
+    background: #3157d5;
+
+    color: #ffffff;
+
+    box-shadow: 0 7px 18px rgba(49, 87, 213, 0.20);
+}
+
+
+.save-skill-button:hover {
+    background: #2648bf;
+
+    border-color: #2648bf;
+}
+
+
+.save-skill-button:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+    .dashboard-main {
+        margin-left: 0;
+
+        width: 100%;
+
+        padding: 30px 20px;
+    }
+
+    .dashboard-sidebar {
+        display: none;
+    }
+
+    .add-skill-card {
+        padding: 22px;
+    }
+
+    .form-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-button,
+    .save-skill-button {
+        width: 100%;
+    }
+
+}

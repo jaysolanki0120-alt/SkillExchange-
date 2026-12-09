@@ -1,0 +1,389 @@
+.admin-learning-page {
+    min-height: 100vh;
+    background: #eef2ff;
+}
+
+/* SIDEBAR */
+
+.admin-learning-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 245px;
+    min-height: 100vh;
+    padding: 30px 18px 22px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: #172033;
+    box-shadow: 8px 0 30px rgba(23, 32, 51, 0.15);
+    z-index: 1000;
+}
+
+.admin-learning-logo {
+    padding: 0 12px 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.admin-learning-logo span {
+    display: block;
+    margin-top: 7px;
+    color: #ff8a4c;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.admin-learning-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 28px;
+}
+
+.admin-learning-menu button {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #c7ceda;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-learning-menu button span {
+    width: 23px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.admin-learning-menu button:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
+.admin-learning-menu button.active {
+    background: #3157d5;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(49, 87, 213, 0.25);
+}
+
+.admin-learning-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-learning-bottom button {
+    width: 100%;
+    min-height: 45px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #aeb8c9;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    padding: 0 13px;
+    cursor: pointer;
+}
+
+.admin-learning-bottom button:hover {
+    color: #ffffff;
+}
+
+.admin-learning-bottom .admin-learning-logout {
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    background: rgba(239, 68, 68, 0.08);
+    color: #f87171;
+    text-align: center;
+}
+
+.admin-learning-bottom .admin-learning-logout:hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+
+/* MAIN */
+
+.admin-learning-main {
+    margin-left: 245px;
+    min-height: 100vh;
+    padding: 40px 5%;
+    box-sizing: border-box;
+}
+
+
+/* HEADER */
+
+.admin-learning-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.admin-learning-header p {
+    margin: 0 0 7px;
+    color: #3157d5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.admin-learning-header h1 {
+    margin: 0 0 8px;
+    color: #172033;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.admin-learning-header span {
+    color: #667085;
+    font-size: 13px;
+}
+
+.admin-learning-add {
+    min-height: 44px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 9px;
+    background: #3157d5;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-learning-add:hover {
+    background: #2648bf;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(49, 87, 213, 0.20);
+}
+
+
+/* GRID */
+
+.admin-learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+
+/* CARD */
+
+.admin-learning-card {
+    padding: 20px;
+    border: 1px solid #e4e7ec;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(23, 32, 51, 0.05);
+    transition: all 0.2s ease;
+}
+
+.admin-learning-card:hover {
+    border-color: #cbd5f5;
+    box-shadow: 0 10px 25px rgba(23, 32, 51, 0.08);
+    transform: translateY(-2px);
+}
+
+.admin-learning-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.admin-learning-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #eaf0ff;
+    font-size: 19px;
+}
+
+.admin-learning-card-top > span {
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: #fff3ed;
+    color: #ff8a4c;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.admin-learning-card h2 {
+    margin: 0 0 9px;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.admin-learning-card > p {
+    min-height: 48px;
+    margin: 0 0 15px;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* TOPICS */
+
+.admin-learning-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 17px;
+}
+
+.admin-learning-topics span {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #f4f6fb;
+    color: #667085;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* INFO */
+
+.admin-learning-info {
+    display: flex;
+    gap: 15px;
+    padding-top: 13px;
+    border-top: 1px solid #eef0f4;
+    color: #667085;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* ACTIONS */
+
+.admin-learning-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.admin-learning-actions button {
+    flex: 1;
+    height: 38px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-learning-actions button:first-child {
+    border: 1px solid #3157d5;
+    background: #eaf0ff;
+    color: #3157d5;
+}
+
+.admin-learning-actions button:first-child:hover {
+    background: #3157d5;
+    color: #ffffff;
+}
+
+.admin-learning-actions button:last-child {
+    border: 1px solid #f0b4b4;
+    background: #fff5f5;
+    color: #e04444;
+}
+
+.admin-learning-actions button:last-child:hover {
+    background: #e04444;
+    color: #ffffff;
+}
+
+
+/* MESSAGE */
+
+.admin-learning-message {
+    padding: 70px 20px;
+    text-align: center;
+    color: #667085;
+}
+
+.admin-learning-message > div {
+    margin-bottom: 12px;
+    font-size: 40px;
+}
+
+.admin-learning-message h2 {
+    margin: 0 0 7px;
+    color: #172033;
+    font-size: 18px;
+}
+
+.admin-learning-message p {
+    margin: 0;
+    font-size: 12px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .admin-learning-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .admin-learning-sidebar {
+        width: 210px;
+    }
+
+    .admin-learning-main {
+        margin-left: 210px;
+        padding: 30px 20px;
+    }
+
+    .admin-learning-header {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-learning-sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .admin-learning-main {
+        margin-left: 0;
+    }
+
+    .admin-learning-grid {
+        grid-template-columns: 1fr;
+    }
+}
