@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+
+import { useEffect, useState, useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import API from "./api";
 import "./AdminEditLearning.css";
@@ -27,104 +28,62 @@ function AdminEditLearning() {
 
 
     /* =========================
-       CHECK ADMIN LOGIN
-    ========================= */
-
-    useEffect(() => {
-
-        const adminLoggedIn =
-            localStorage.getItem("adminLoggedIn");
-
-        if (adminLoggedIn !== "true") {
-
-            navigate("/admin-login");
-
-            return;
-        }
-
-        loadSkills();
-        loadContent();
-
-    }, [id, navigate]);
-
-
-    /* =========================
        LOAD SKILLS
     ========================= */
 
-    const loadSkills = async () => {
+    const loadSkills = useCallback(async () => {
 
         try {
 
-            const response =
-                await API.get("/skills");
+            const response = await API.get("/skills");
 
             setSkills(response.data);
 
         } catch (error) {
 
-            console.log(
-                "Error loading skills:",
-                error
-            );
+            console.log("Error loading skills:", error);
 
         } finally {
 
             setLoadingSkills(false);
 
         }
-    };
+
+    }, []);
 
 
     /* =========================
        LOAD SELECTED CONTENT
     ========================= */
 
-    const loadContent = async () => {
+    const loadContent = useCallback(async () => {
 
         try {
 
-            const response =
-                await API.get("/learning");
+            const response = await API.get("/learning");
 
-            const contents =
-                response.data;
+            const contents = response.data;
 
-            const content =
-                contents.find(
-                    (item) =>
-                        item._id === id
-                );
+            const content = contents.find(
+                (item) => item._id === id
+            );
 
             if (!content) {
 
-                alert(
-                    "Learning content not found."
-                );
+                alert("Learning content not found.");
 
-                navigate(
-                    "/admin-learning"
-                );
+                navigate("/admin-learning");
 
                 return;
             }
 
+            setSkillName(content.skillName || "");
 
-            setSkillName(
-                content.skillName || ""
-            );
-
-
-            setDescription(
-                content.description || ""
-            );
-
+            setDescription(content.description || "");
 
             setDifficulty(
-                content.difficulty ||
-                "Beginner"
+                content.difficulty || "Beginner"
             );
-
 
             setTopics(
                 content.topics
@@ -141,13 +100,11 @@ function AdminEditLearning() {
             ) {
 
                 setVideoTitle(
-                    content.videos[0].title ||
-                    ""
+                    content.videos[0].title || ""
                 );
 
                 setVideoUrl(
-                    content.videos[0].url ||
-                    ""
+                    content.videos[0].url || ""
                 );
 
             } else {
@@ -166,13 +123,11 @@ function AdminEditLearning() {
             ) {
 
                 setResourceTitle(
-                    content.resources[0].title ||
-                    ""
+                    content.resources[0].title || ""
                 );
 
                 setResourceUrl(
-                    content.resources[0].url ||
-                    ""
+                    content.resources[0].url || ""
                 );
 
             } else {
@@ -189,20 +144,39 @@ function AdminEditLearning() {
                 error
             );
 
-            alert(
-                "Unable to load learning content."
-            );
+            alert("Unable to load learning content.");
 
-            navigate(
-                "/admin-learning"
-            );
+            navigate("/admin-learning");
 
         } finally {
 
             setLoading(false);
 
         }
-    };
+
+    }, [id, navigate]);
+
+
+    /* =========================
+       CHECK ADMIN LOGIN
+    ========================= */
+
+    useEffect(() => {
+
+        const adminLoggedIn =
+            localStorage.getItem("adminLoggedIn");
+
+        if (adminLoggedIn !== "true") {
+
+            navigate("/admin-login");
+
+            return;
+        }
+
+        loadSkills();
+        loadContent();
+
+    }, [navigate, loadSkills, loadContent]);
 
 
     /* =========================
@@ -225,7 +199,6 @@ function AdminEditLearning() {
             return;
         }
 
-
         try {
 
             setSaving(true);
@@ -233,17 +206,10 @@ function AdminEditLearning() {
 
             /* TOPICS */
 
-            const topicArray =
-                topics
-                    .split(",")
-                    .map(
-                        (topic) =>
-                            topic.trim()
-                    )
-                    .filter(
-                        (topic) =>
-                            topic !== ""
-                    );
+            const topicArray = topics
+                .split(",")
+                .map((topic) => topic.trim())
+                .filter((topic) => topic !== "");
 
 
             /* VIDEO */
@@ -257,11 +223,9 @@ function AdminEditLearning() {
 
                 videos.push({
 
-                    title:
-                        videoTitle.trim(),
+                    title: videoTitle.trim(),
 
-                    url:
-                        videoUrl.trim()
+                    url: videoUrl.trim()
 
                 });
 
@@ -279,11 +243,9 @@ function AdminEditLearning() {
 
                 resources.push({
 
-                    title:
-                        resourceTitle.trim(),
+                    title: resourceTitle.trim(),
 
-                    url:
-                        resourceUrl.trim()
+                    url: resourceUrl.trim()
 
                 });
 
@@ -296,36 +258,26 @@ function AdminEditLearning() {
                 `/learning/${id}`,
                 {
 
-                    skillName:
-                        skillName,
+                    skillName: skillName,
 
-                    description:
-                        description.trim(),
+                    description: description.trim(),
 
-                    difficulty:
-                        difficulty,
+                    difficulty: difficulty,
 
-                    topics:
-                        topicArray,
+                    topics: topicArray,
 
-                    videos:
-                        videos,
+                    videos: videos,
 
-                    resources:
-                        resources
+                    resources: resources
 
                 }
             );
-
 
             alert(
                 "Learning content updated successfully!"
             );
 
-
-            navigate(
-                "/admin-learning"
-            );
+            navigate("/admin-learning");
 
         } catch (error) {
 
@@ -353,13 +305,10 @@ function AdminEditLearning() {
 
     const handleLogout = () => {
 
-        localStorage.removeItem(
-            "adminLoggedIn"
-        );
+        localStorage.removeItem("adminLoggedIn");
 
-        navigate(
-            "/admin-login"
-        );
+        navigate("/admin-login");
+
     };
 
 
@@ -417,9 +366,7 @@ function AdminEditLearning() {
 
                     <button
                         onClick={() =>
-                            navigate(
-                                "/admin-dashboard"
-                            )
+                            navigate("/admin-dashboard")
                         }
                     >
 
@@ -437,9 +384,7 @@ function AdminEditLearning() {
                     <button
                         className="active"
                         onClick={() =>
-                            navigate(
-                                "/admin-learning"
-                            )
+                            navigate("/admin-learning")
                         }
                     >
 
@@ -456,9 +401,7 @@ function AdminEditLearning() {
 
                     <button
                         onClick={() =>
-                            navigate(
-                                "/admin-skills"
-                            )
+                            navigate("/admin-skills")
                         }
                     >
 
@@ -505,9 +448,7 @@ function AdminEditLearning() {
 
 
                     <button
-                        onClick={() =>
-                            navigate("/")
-                        }
+                        onClick={() => navigate("/")}
                     >
                         ← Visit Website
                     </button>
@@ -557,9 +498,7 @@ function AdminEditLearning() {
                     <button
                         className="admin-edit-back-button"
                         onClick={() =>
-                            navigate(
-                                "/admin-learning"
-                            )
+                            navigate("/admin-learning")
                         }
                     >
                         ← Back
@@ -601,9 +540,7 @@ function AdminEditLearning() {
                         <select
                             value={skillName}
                             onChange={(e) =>
-                                setSkillName(
-                                    e.target.value
-                                )
+                                setSkillName(e.target.value)
                             }
                             disabled={loadingSkills}
                         >
@@ -615,18 +552,16 @@ function AdminEditLearning() {
                             </option>
 
 
-                            {skills.map(
-                                (skill) => (
+                            {skills.map((skill) => (
 
-                                    <option
-                                        key={skill._id}
-                                        value={skill.name}
-                                    >
-                                        {skill.name}
-                                    </option>
+                                <option
+                                    key={skill._id}
+                                    value={skill.name}
+                                >
+                                    {skill.name}
+                                </option>
 
-                                )
-                            )}
+                            ))}
 
                         </select>
 
@@ -642,9 +577,7 @@ function AdminEditLearning() {
                             placeholder="Enter a description..."
                             value={description}
                             onChange={(e) =>
-                                setDescription(
-                                    e.target.value
-                                )
+                                setDescription(e.target.value)
                             }
                         />
 
@@ -659,9 +592,7 @@ function AdminEditLearning() {
                         <select
                             value={difficulty}
                             onChange={(e) =>
-                                setDifficulty(
-                                    e.target.value
-                                )
+                                setDifficulty(e.target.value)
                             }
                         >
 
@@ -692,9 +623,7 @@ function AdminEditLearning() {
                             placeholder="Example: Components, Hooks, Props"
                             value={topics}
                             onChange={(e) =>
-                                setTopics(
-                                    e.target.value
-                                )
+                                setTopics(e.target.value)
                             }
                         />
 
@@ -729,9 +658,7 @@ function AdminEditLearning() {
                             placeholder="Example: React.js Complete Tutorial"
                             value={videoTitle}
                             onChange={(e) =>
-                                setVideoTitle(
-                                    e.target.value
-                                )
+                                setVideoTitle(e.target.value)
                             }
                         />
 
@@ -746,9 +673,7 @@ function AdminEditLearning() {
                             placeholder="https://www.youtube.com/..."
                             value={videoUrl}
                             onChange={(e) =>
-                                setVideoUrl(
-                                    e.target.value
-                                )
+                                setVideoUrl(e.target.value)
                             }
                         />
 
@@ -778,9 +703,7 @@ function AdminEditLearning() {
                             placeholder="Example: Official Documentation"
                             value={resourceTitle}
                             onChange={(e) =>
-                                setResourceTitle(
-                                    e.target.value
-                                )
+                                setResourceTitle(e.target.value)
                             }
                         />
 
@@ -795,9 +718,7 @@ function AdminEditLearning() {
                             placeholder="https://..."
                             value={resourceUrl}
                             onChange={(e) =>
-                                setResourceUrl(
-                                    e.target.value
-                                )
+                                setResourceUrl(e.target.value)
                             }
                         />
 
@@ -813,9 +734,7 @@ function AdminEditLearning() {
                             type="button"
                             className="admin-edit-cancel"
                             onClick={() =>
-                                navigate(
-                                    "/admin-learning"
-                                )
+                                navigate("/admin-learning")
                             }
                         >
                             Cancel
