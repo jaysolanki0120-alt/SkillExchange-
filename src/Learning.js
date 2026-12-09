@@ -9,7 +9,10 @@ import "./Learning.css";
 function Learning() {
     const navigate = useNavigate();
 
-    const user = JSON.parse(localStorage.getItem("user"));
+    // Stable user object to prevent infinite API requests
+    const [user] = useState(() =>
+        JSON.parse(localStorage.getItem("user"))
+    );
 
     const [learningContent, setLearningContent] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -66,6 +69,7 @@ function Learning() {
                 .filter(Boolean);
 
             setLearningContent(myLearning);
+
         } catch (error) {
             console.log("Error loading learning content:", error);
 
@@ -73,9 +77,11 @@ function Learning() {
                 error.response?.data?.message ||
                     "Unable to load your learning content. Please try again."
             );
+
         } finally {
             setLoading(false);
         }
+
     }, [user, navigate]);
 
     useEffect(() => {
@@ -87,6 +93,7 @@ function Learning() {
             <Sidebar />
 
             <main className="dashboard-main">
+
                 <div className="learning-header">
                     <p className="learning-label">LEARNING</p>
 
@@ -113,7 +120,10 @@ function Learning() {
 
                 {!loading && !error && learningContent.length === 0 && (
                     <div className="learning-message">
-                        <div className="learning-empty-icon">📚</div>
+
+                        <div className="learning-empty-icon">
+                            📚
+                        </div>
 
                         <h2>No Learning Content Available</h2>
 
@@ -122,17 +132,22 @@ function Learning() {
                             the skill and its learning content will
                             appear here.
                         </p>
+
                     </div>
                 )}
 
                 {!loading && !error && learningContent.length > 0 && (
                     <div className="learning-grid">
+
                         {learningContent.map((content) => (
+
                             <div
                                 className="learning-card"
                                 key={content.requestId}
                             >
+
                                 <div className="learning-card-top">
+
                                     <div className="learning-icon">
                                         📚
                                     </div>
@@ -140,6 +155,7 @@ function Learning() {
                                     <span className="difficulty-badge">
                                         {content.level || "Not specified"}
                                     </span>
+
                                 </div>
 
                                 <h2>{content.name}</h2>
@@ -149,6 +165,7 @@ function Learning() {
                                 </p>
 
                                 <div className="learning-topics">
+
                                     <h3>Skill Details</h3>
 
                                     <p>
@@ -165,10 +182,12 @@ function Learning() {
                                         <strong>Skill Owner:</strong>{" "}
                                         {content.ownerEmail}
                                     </p>
+
                                 </div>
 
                                 {content.videoUrl && (
                                     <div className="learning-links">
+
                                         <h3>Learning Video</h3>
 
                                         <a
@@ -179,11 +198,13 @@ function Learning() {
                                         >
                                             ▶ Watch Learning Video
                                         </a>
+
                                     </div>
                                 )}
 
                                 {content.contentUrl && (
                                     <div className="learning-links">
+
                                         <h3>Learning Resource</h3>
 
                                         <a
@@ -194,6 +215,7 @@ function Learning() {
                                         >
                                             🔗 Open Learning Resource
                                         </a>
+
                                     </div>
                                 )}
 
@@ -204,10 +226,14 @@ function Learning() {
                                             learning links for this skill.
                                         </p>
                                     )}
+
                             </div>
+
                         ))}
+
                     </div>
                 )}
+
             </main>
         </div>
     );
