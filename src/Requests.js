@@ -1,3 +1,4 @@
+
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "./api";
@@ -8,7 +9,11 @@ import "./Requests.css";
 function Requests() {
     const navigate = useNavigate();
 
-    const storedUser = JSON.parse(localStorage.getItem("user"));
+    // STABLE USER OBJECT
+    const [storedUser] = useState(() =>
+        JSON.parse(localStorage.getItem("user"))
+    );
+
     const [user, setUser] = useState(storedUser);
     const [requests, setRequests] = useState([]);
     const [activeTab, setActiveTab] = useState("received");
@@ -53,26 +58,35 @@ function Requests() {
                 blocked: latestUser.blocked === true
             };
 
-            localStorage.setItem("user", JSON.stringify(updatedUser));
+            localStorage.setItem(
+                "user",
+                JSON.stringify(updatedUser)
+            );
+
             setUser(updatedUser);
 
             if (latestUser.blocked === true) {
                 setBlockedUser(true);
+
                 setBlockReason(
                     localStorage.getItem("blockReason") || ""
                 );
+
                 return;
             }
 
             setBlockedUser(false);
 
             const response = await API.get("/requests");
+
             setRequests(response.data || []);
+
         } catch (error) {
             console.log("Requests Error:", error);
         } finally {
             setLoading(false);
         }
+
     }, [storedUser, navigate]);
 
     useEffect(() => {
@@ -81,14 +95,23 @@ function Requests() {
 
     // ACCEPT OR REJECT REQUEST
     const updateRequest = async (id, status) => {
-        const action = status === "accepted" ? "accept" : "reject";
+        const action = status === "accepted"
+            ? "accept"
+            : "reject";
 
-        if (!window.confirm(`Are you sure you want to ${action} this request?`)) {
+        if (
+            !window.confirm(
+                `Are you sure you want to ${action} this request?`
+            )
+        ) {
             return;
         }
 
         try {
-            const response = await API.put(`/requests/${id}`, { status });
+            const response = await API.put(
+                `/requests/${id}`,
+                { status }
+            );
 
             if (
                 status === "rejected" &&
@@ -99,16 +122,25 @@ function Requests() {
                     blocked: true
                 };
 
-                localStorage.setItem("user", JSON.stringify(updatedUser));
-                localStorage.setItem("blockReason", "multiple_rejections");
+                localStorage.setItem(
+                    "user",
+                    JSON.stringify(updatedUser)
+                );
+
+                localStorage.setItem(
+                    "blockReason",
+                    "multiple_rejections"
+                );
 
                 setUser(updatedUser);
                 setBlockReason("multiple_rejections");
                 setBlockedUser(true);
+
                 return;
             }
 
             await loadRequests();
+
         } catch (error) {
             console.log("Update Request Error:", error);
 
@@ -122,7 +154,10 @@ function Requests() {
     // SEND UNBLOCK REQUEST
     const handleSendUnblockRequest = async () => {
         if (!unblockMessage.trim()) {
-            setUnblockMessageStatus("Please enter a message.");
+            setUnblockMessageStatus(
+                "Please enter a message."
+            );
+
             return;
         }
 
@@ -141,6 +176,7 @@ function Requests() {
             setUnblockMessageStatus(
                 "Your unblock request has been sent to the administrator."
             );
+
         } catch (error) {
             console.log("Unblock Request Error:", error);
 
@@ -148,6 +184,7 @@ function Requests() {
                 error.response?.data?.message ||
                 "Unable to send unblock request."
             );
+
         } finally {
             setSendingUnblockRequest(false);
         }
@@ -157,6 +194,7 @@ function Requests() {
     const handleLogout = () => {
         localStorage.removeItem("user");
         localStorage.removeItem("blockReason");
+
         navigate("/login");
     };
 
@@ -164,9 +202,11 @@ function Requests() {
     if (loading) {
         return (
             <div className="dashboard-page">
+
                 <Sidebar />
 
                 <main className="dashboard-main">
+
                     <div
                         style={{
                             minHeight: "80vh",
@@ -179,7 +219,9 @@ function Requests() {
                     >
                         Loading requests...
                     </div>
+
                 </main>
+
             </div>
         );
     }
@@ -188,11 +230,16 @@ function Requests() {
     if (blockedUser) {
         return (
             <div className="dashboard-page">
+
                 <Sidebar />
 
                 <main className="dashboard-main blocked-dashboard-main">
+
                     <div className="blocked-account-box">
-                        <div className="blocked-account-icon">🚫</div>
+
+                        <div className="blocked-account-icon">
+                            🚫
+                        </div>
 
                         {blockReason === "multiple_rejections" ? (
                             <>
@@ -200,7 +247,9 @@ function Requests() {
                                     ACCOUNT RESTRICTED
                                 </p>
 
-                                <h1>Your Account Has Been Restricted</h1>
+                                <h1>
+                                    Your Account Has Been Restricted
+                                </h1>
 
                                 <p>
                                     Your account has been restricted because
@@ -219,7 +268,9 @@ function Requests() {
                                     ACCOUNT RESTRICTED
                                 </p>
 
-                                <h1>Your Account Has Been Blocked</h1>
+                                <h1>
+                                    Your Account Has Been Blocked
+                                </h1>
 
                                 <p>
                                     Your account has been temporarily restricted
@@ -236,9 +287,12 @@ function Requests() {
 
                         {!showUnblockForm && (
                             <div className="blocked-account-actions">
+
                                 <button
                                     className="blocked-request-button"
-                                    onClick={() => setShowUnblockForm(true)}
+                                    onClick={() =>
+                                        setShowUnblockForm(true)
+                                    }
                                 >
                                     📨 Request Unblock
                                 </button>
@@ -249,12 +303,16 @@ function Requests() {
                                 >
                                     Logout
                                 </button>
+
                             </div>
                         )}
 
                         {showUnblockForm && (
                             <div className="unblock-request-form">
-                                <h2>Request Account Unblock</h2>
+
+                                <h2>
+                                    Request Account Unblock
+                                </h2>
 
                                 <p>
                                     Write a message to the administrator
@@ -287,6 +345,7 @@ function Requests() {
                                 )}
 
                                 <div className="unblock-form-actions">
+
                                     <button
                                         className="unblock-cancel-button"
                                         onClick={() => {
@@ -307,7 +366,9 @@ function Requests() {
                                             ? "Sending..."
                                             : "Send Request"}
                                     </button>
+
                                 </div>
+
                             </div>
                         )}
 
@@ -316,8 +377,11 @@ function Requests() {
                                 {unblockMessageStatus}
                             </div>
                         )}
+
                     </div>
+
                 </main>
+
             </div>
         );
     }
@@ -343,12 +407,17 @@ function Requests() {
 
     return (
         <div className="dashboard-page">
+
             <Sidebar />
 
             <main className="dashboard-main requests-main">
 
+                {/* PAGE HEADER */}
+
                 <div className="requests-header">
+
                     <div>
+
                         <p className="dashboard-label">
                             SKILL EXCHANGE
                         </p>
@@ -358,10 +427,15 @@ function Requests() {
                         <p>
                             Manage your skill exchange requests and connections.
                         </p>
+
                     </div>
+
                 </div>
 
+                {/* REQUEST TABS */}
+
                 <div className="request-tabs">
+
                     <button
                         className={
                             activeTab === "received"
@@ -371,7 +445,11 @@ function Requests() {
                         onClick={() => setActiveTab("received")}
                     >
                         📥 Received Requests
-                        <span>{receivedRequests.length}</span>
+
+                        <span>
+                            {receivedRequests.length}
+                        </span>
+
                     </button>
 
                     <button
@@ -383,14 +461,26 @@ function Requests() {
                         onClick={() => setActiveTab("sent")}
                     >
                         📤 Sent Requests
-                        <span>{sentRequests.length}</span>
+
+                        <span>
+                            {sentRequests.length}
+                        </span>
+
                     </button>
+
                 </div>
 
+                {/* REQUEST LIST */}
+
                 <div className="requests-list">
+
                     {displayedRequests.length === 0 ? (
+
                         <div className="empty-requests">
-                            <div className="empty-request-icon">📭</div>
+
+                            <div className="empty-request-icon">
+                                📭
+                            </div>
 
                             <h2>No Requests Found</h2>
 
@@ -401,25 +491,35 @@ function Requests() {
                                     : "sent"}{" "}
                                 skill exchange requests yet.
                             </p>
+
                         </div>
+
                     ) : (
+
                         displayedRequests.map((request) => (
+
                             <div
                                 className="request-card"
                                 key={request._id}
                             >
+
                                 <div className="request-card-top">
+
                                     <div className="request-person">
+
                                         <div className="request-avatar">
+
                                             {(activeTab === "received"
                                                 ? request.fromEmail
                                                 : request.toEmail
                                             )
                                                 ?.charAt(0)
                                                 ?.toUpperCase()}
+
                                         </div>
 
                                         <div>
+
                                             <h3>
                                                 {activeTab === "received"
                                                     ? request.fromEmail
@@ -431,7 +531,9 @@ function Requests() {
                                                     ? "Sent you a skill exchange request"
                                                     : "You sent a skill exchange request"}
                                             </span>
+
                                         </div>
+
                                     </div>
 
                                     <div
@@ -439,32 +541,63 @@ function Requests() {
                                     >
                                         {request.status}
                                     </div>
+
                                 </div>
+
+                                {/* EXCHANGE SKILLS */}
 
                                 <div className="request-skills">
-                                    <div className="request-skill-box">
-                                        <span>Skill Offered</span>
-                                        <strong>{request.skillOffered}</strong>
-                                    </div>
-
-                                    <div className="request-arrow">⇄</div>
 
                                     <div className="request-skill-box">
-                                        <span>Skill Wanted</span>
-                                        <strong>{request.skillWanted}</strong>
+
+                                        <span>
+                                            Skill Offered
+                                        </span>
+
+                                        <strong>
+                                            {request.skillOffered}
+                                        </strong>
+
                                     </div>
+
+                                    <div className="request-arrow">
+                                        ⇄
+                                    </div>
+
+                                    <div className="request-skill-box">
+
+                                        <span>
+                                            Skill Wanted
+                                        </span>
+
+                                        <strong>
+                                            {request.skillWanted}
+                                        </strong>
+
+                                    </div>
+
                                 </div>
 
+                                {/* REQUEST MESSAGE */}
+
                                 {request.message && (
+
                                     <div className="request-message">
+
                                         <span>Message</span>
+
                                         <p>{request.message}</p>
+
                                     </div>
+
                                 )}
 
                                 {/* RECEIVED REQUEST ACTIONS */}
+
                                 {activeTab === "received" && (
+
                                     <div className="request-actions">
+
                                         <button
                                             type="button"
                                             className="accept-request-button"
@@ -490,25 +623,41 @@ function Requests() {
                                         >
                                             ✕ Reject
                                         </button>
+
                                     </div>
+
                                 )}
 
+                                {/* ACCEPTED STATUS */}
+
                                 {request.status === "accepted" && (
+
                                     <div className="request-result accepted-result">
                                         ✓ Request Accepted
                                     </div>
+
                                 )}
 
+                                {/* REJECTED STATUS */}
+
                                 {request.status === "rejected" && (
+
                                     <div className="request-result rejected-result">
                                         ✕ Request Rejected
                                     </div>
+
                                 )}
+
                             </div>
+
                         ))
+
                     )}
+
                 </div>
+
             </main>
+
         </div>
     );
 }
