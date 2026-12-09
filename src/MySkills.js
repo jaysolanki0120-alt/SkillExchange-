@@ -1,3 +1,4 @@
+
 import { useEffect, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "./api";
@@ -23,7 +24,10 @@ function MySkills() {
         videoUrl: ""
     });
 
-    const user = JSON.parse(localStorage.getItem("user"));
+    // STABLE USER OBJECT
+    const [user] = useState(() =>
+        JSON.parse(localStorage.getItem("user"))
+    );
 
     // LOAD MY SKILLS
     const loadMySkills = useCallback(async () => {
@@ -118,7 +122,8 @@ function MySkills() {
                 }
             );
 
-            const updatedSkill = response.data.skill || response.data;
+            const updatedSkill =
+                response.data.skill || response.data;
 
             setSkills((previousSkills) =>
                 previousSkills.map((skill) =>
