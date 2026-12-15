@@ -6,56 +6,173 @@ const Request = require("../models/Request");
 const User = require("../models/User");
 const Skill = require("../models/Skill");
 
+const {
+    authenticateUser
+} = require("../middleware/authMiddleware");
+
 const MAX_REJECTED_REQUESTS = 3;
 
+
 // ===============================
-// GET ALL REQUESTS
+// ESCAPE SPECIAL CHARACTERS
 // ===============================
-router.get("/", async (req, res) => {
+
+const escapeRegex = (value) => {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+};
+
+const exactMatch = (value) => {
+    return new RegExp(
+        `^${escapeRegex(value.trim())}$`,
+        "i"
+    );
+};
+
+
+// ===============================
+// GET REQUESTS
+// ===============================
+
+router.get("/", authenticateUser, async (req, res) => {
+
     try {
-        const requests = await Request.find();
+
+        let filter = {};
+
+        // Admin can view all requests
+        // Students can only view their own requests
+
+        if (
+            req.user.role !== "admin" ||
+            req.user.blocked
+        ) {
+
+            const emailRegex = exactMatch(
+                req.user.email
+            );
+
+            filter = {
+                $or: [
+                    { fromEmail: emailRegex },
+                    { toEmail: emailRegex }
+                ]
+            };
+        }
+
+        const requests = await Request.find(filter);
+
         res.json(requests);
+
     } catch (error) {
+
         console.log(error);
+
         res.status(500).json({
             message: "Failed to fetch requests"
         });
     }
 });
 
+
 // ===============================
 // CREATE REQUEST
 // ===============================
-router.post("/", async (req, res) => {
+
+router.post("/", authenticateUser, async (req, res) => {
+
     try {
+
+        // Prevent blocked users from sending requests
+
+        if (req.user.blocked) {
+            return res.status(403).json({
+                message: "Your account is blocked"
+            });
+        }
+
         const {
-            fromEmail,
             toEmail,
             skillOffered,
             skillWanted,
             message
         } = req.body;
 
-        if (!fromEmail || !toEmail || !skillOffered || !skillWanted) {
+        if (
+            typeof toEmail !== "string" ||
+            typeof skillOffered !== "string" ||
+            typeof skillWanted !== "string" ||
+            !toEmail.trim() ||
+            !skillOffered.trim() ||
+            !skillWanted.trim()
+        ) {
             return res.status(400).json({
                 message: "Required request fields are missing"
             });
         }
 
-        if (
-            fromEmail.trim().toLowerCase() ===
-            toEmail.trim().toLowerCase()
-        ) {
+        // Get sender identity from authenticated user
+
+        const fromEmail =
+            req.user.email.trim().toLowerCase();
+
+        const receiverEmail =
+            toEmail.trim().toLowerCase();
+
+        // Prevent requests to own skills
+
+        if (fromEmail === receiverEmail) {
             return res.status(400).json({
                 message: "You cannot send a request to your own skill"
             });
         }
 
+
+        // ===============================
+        // VERIFY RECEIVER
+        // ===============================
+
+        const receiver = await User.findOne({
+            email: exactMatch(receiverEmail)
+        });
+
+        if (!receiver) {
+            return res.status(404).json({
+                message: "Skill owner not found"
+            });
+        }
+
+        if (receiver.blocked) {
+            return res.status(403).json({
+                message: "This skill owner's account is blocked"
+            });
+        }
+
+
+        // ===============================
+        // VERIFY REQUESTED SKILL
+        // ===============================
+
+        const requestedSkill = await Skill.findOne({
+            ownerEmail: exactMatch(receiverEmail),
+            name: exactMatch(skillWanted)
+        });
+
+        if (!requestedSkill) {
+            return res.status(404).json({
+                message: "Requested skill not found"
+            });
+        }
+
+
+        // ===============================
+        // SAVE REQUEST
+        // ===============================
+
         const request = new Request({
-            fromEmail: fromEmail.trim(),
-            toEmail: toEmail.trim(),
+            fromEmail,
+            toEmail: receiverEmail,
             skillOffered,
-            skillWanted,
+            skillWanted: requestedSkill.name,
             message: message || "",
             contentUrl: "",
             videoUrl: "",
@@ -70,27 +187,46 @@ router.post("/", async (req, res) => {
         });
 
     } catch (error) {
+
         console.log(error);
+
         res.status(500).json({
             message: "Failed to create request"
         });
     }
 });
 
+
 // ===============================
 // ACCEPT / REJECT REQUEST
 // ===============================
-router.put("/:id", async (req, res) => {
+
+router.put("/:id", authenticateUser, async (req, res) => {
+
     try {
+
+        // Prevent blocked users from modifying requests
+
+        if (req.user.blocked) {
+            return res.status(403).json({
+                message: "Your account is blocked"
+            });
+        }
+
         const { status } = req.body;
 
-        if (!status || !["accepted", "rejected"].includes(status)) {
+        if (
+            !status ||
+            !["accepted", "rejected"].includes(status)
+        ) {
             return res.status(400).json({
                 message: "Invalid request status"
             });
         }
 
-        const existingRequest = await Request.findById(req.params.id);
+        const existingRequest = await Request.findById(
+            req.params.id
+        );
 
         if (!existingRequest) {
             return res.status(404).json({
@@ -98,21 +234,47 @@ router.put("/:id", async (req, res) => {
             });
         }
 
+
+        // ===============================
+        // VERIFY REQUEST OWNERSHIP
+        // ===============================
+
+        if (
+            req.user.email.trim().toLowerCase() !==
+            existingRequest.toEmail.trim().toLowerCase()
+        ) {
+            return res.status(403).json({
+                message: "Only the receiving skill owner can accept or reject this request"
+            });
+        }
+
+
+        // ===============================
+        // PREVENT REPEATED STATUS CHANGES
+        // ===============================
+
+        if (existingRequest.status !== "pending") {
+            return res.status(400).json({
+                message: "This request has already been processed"
+            });
+        }
+
+
         // ===============================
         // ACCEPT REQUEST
         // ===============================
+
         if (status === "accepted") {
 
-            // Find the original skill added by User B
+            // Find original skill added by skill owner
+
             const skill = await Skill.findOne({
-                ownerEmail: {
-                    $regex: `^${existingRequest.toEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
-                    $options: "i"
-                },
-                name: {
-                    $regex: `^${existingRequest.skillWanted.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
-                    $options: "i"
-                }
+                ownerEmail: exactMatch(
+                    existingRequest.toEmail
+                ),
+                name: exactMatch(
+                    existingRequest.skillWanted
+                )
             });
 
             if (!skill) {
@@ -121,16 +283,40 @@ router.put("/:id", async (req, res) => {
                 });
             }
 
-            // Copy original learning details to the accepted request
-            existingRequest.status = "accepted";
-            existingRequest.contentUrl = skill.contentUrl || "";
-            existingRequest.videoUrl = skill.videoUrl || "";
 
-            await existingRequest.save();
+            // Update only if request is still pending
+
+            const updatedRequest =
+                await Request.findOneAndUpdate(
+                    {
+                        _id: existingRequest._id,
+                        status: "pending"
+                    },
+                    {
+                        $set: {
+                            status: "accepted",
+                            contentUrl: skill.contentUrl || "",
+                            videoUrl: skill.videoUrl || ""
+                        }
+                    },
+                    {
+                        new: true,
+                        runValidators: true
+                    }
+                );
+
+            if (!updatedRequest) {
+                return res.status(409).json({
+                    message: "This request has already been processed"
+                });
+            }
 
             return res.json({
+
                 message: "Request accepted and learning content provided successfully",
-                request: existingRequest,
+
+                request: updatedRequest,
+
                 learningContent: {
                     name: skill.name,
                     category: skill.category,
@@ -143,23 +329,48 @@ router.put("/:id", async (req, res) => {
             });
         }
 
+
         // ===============================
         // REJECT REQUEST
         // ===============================
+
         if (status === "rejected") {
 
-            existingRequest.status = "rejected";
-            existingRequest.contentUrl = "";
-            existingRequest.videoUrl = "";
+            const updatedRequest =
+                await Request.findOneAndUpdate(
+                    {
+                        _id: existingRequest._id,
+                        status: "pending"
+                    },
+                    {
+                        $set: {
+                            status: "rejected",
+                            contentUrl: "",
+                            videoUrl: ""
+                        }
+                    },
+                    {
+                        new: true,
+                        runValidators: true
+                    }
+                );
 
-            await existingRequest.save();
+            if (!updatedRequest) {
+                return res.status(409).json({
+                    message: "This request has already been processed"
+                });
+            }
+
+
+            // ===============================
+            // COUNT REJECTED REQUESTS
+            // ===============================
 
             const rejectedRequestCount =
                 await Request.countDocuments({
-                    toEmail: {
-                        $regex: `^${existingRequest.toEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
-                        $options: "i"
-                    },
+                    toEmail: exactMatch(
+                        existingRequest.toEmail
+                    ),
                     status: "rejected"
                 });
 
@@ -171,37 +382,52 @@ router.put("/:id", async (req, res) => {
 
             let automaticallyBlocked = false;
 
-            if (rejectedRequestCount >= MAX_REJECTED_REQUESTS) {
+
+            // ===============================
+            // AUTOMATIC ACCOUNT BLOCKING
+            // ===============================
+
+            if (
+                rejectedRequestCount >=
+                MAX_REJECTED_REQUESTS
+            ) {
 
                 const user = await User.findOne({
-                    email: {
-                        $regex: `^${existingRequest.toEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
-                        $options: "i"
-                    }
+                    email: exactMatch(
+                        existingRequest.toEmail
+                    )
                 });
 
-                if (user && !user.blocked) {
-                    user.blocked = true;
-                    await user.save();
+                // Protect admin accounts from auto-blocking
 
-                    console.log(
-                        "USER AUTOMATICALLY BLOCKED:",
-                        user.email
-                    );
+                if (user && user.role !== "admin") {
+
+                    if (!user.blocked) {
+
+                        user.blocked = true;
+
+                        await user.save();
+
+                        console.log(
+                            "USER AUTOMATICALLY BLOCKED:",
+                            user.email
+                        );
+                    }
+
+                    automaticallyBlocked = true;
                 }
-
-                automaticallyBlocked = true;
             }
 
             return res.json({
                 message: "Request rejected successfully",
-                request: existingRequest,
+                request: updatedRequest,
                 rejectedRequestCount,
                 automaticallyBlocked
             });
         }
 
     } catch (error) {
+
         console.log("Update Request Error:", error);
 
         res.status(500).json({
@@ -209,5 +435,6 @@ router.put("/:id", async (req, res) => {
         });
     }
 });
+
 
 module.exports = router;

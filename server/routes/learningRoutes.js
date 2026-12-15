@@ -5,10 +5,44 @@ const router = express.Router();
 const LearningContent = require("../models/LearningContent");
 const Request = require("../models/Request");
 
+const {
+    authenticateUser,
+    requireAdmin
+} = require("../middleware/authMiddleware");
+
+
+// =========================
+// LEARNING ACCESS FILTER
+// =========================
+
+const getLearningFilter = (user) => {
+
+    if (user.role === "admin" && !user.blocked) {
+        return {};
+    }
+
+    const email = user.email.toLowerCase();
+
+    return {
+        $or: [
+            { requestId: null },
+            { learnerEmail: email },
+            { ownerEmail: email }
+        ]
+    };
+};
+
+
+// =========================
 // GET ALL LEARNING CONTENT
-router.get("/", async (req, res) => {
+// =========================
+
+router.get("/", authenticateUser, async (req, res) => {
     try {
-        const contents = await LearningContent.find().sort({
+
+        const contents = await LearningContent.find(
+            getLearningFilter(req.user)
+        ).sort({
             createdAt: -1
         });
 
@@ -24,11 +58,16 @@ router.get("/", async (req, res) => {
 });
 
 
+// =========================
 // GET LEARNING CONTENT BY SKILL
-router.get("/:skillName", async (req, res) => {
+// =========================
+
+router.get("/:skillName", authenticateUser, async (req, res) => {
     try {
+
         const content = await LearningContent.findOne({
-            skillName: req.params.skillName
+            skillName: req.params.skillName,
+            ...getLearningFilter(req.user)
         });
 
         if (!content) {
@@ -49,9 +88,19 @@ router.get("/:skillName", async (req, res) => {
 });
 
 
+// =========================
 // ADD LEARNING CONTENT
-router.post("/", async (req, res) => {
+// =========================
+
+router.post("/", authenticateUser, async (req, res) => {
     try {
+
+        if (req.user.blocked) {
+            return res.status(403).json({
+                message: "Your account is blocked"
+            });
+        }
+
         const {
             skillName,
             description,
@@ -70,7 +119,12 @@ router.post("/", async (req, res) => {
             });
         }
 
-        // STUDENT-TO-STUDENT LEARNING CONTENT
+
+        // =========================
+        // STUDENT-TO-STUDENT
+        // LEARNING CONTENT
+        // =========================
+
         if (requestId) {
 
             if (!learnerEmail || !ownerEmail) {
@@ -79,8 +133,9 @@ router.post("/", async (req, res) => {
                 });
             }
 
-            // Find the specific skill exchange request
-            const exchangeRequest = await Request.findById(requestId);
+            const exchangeRequest = await Request.findById(
+                requestId
+            );
 
             if (!exchangeRequest) {
                 return res.status(404).json({
@@ -88,24 +143,40 @@ router.post("/", async (req, res) => {
                 });
             }
 
-            // Only accepted requests can receive learning content
+            // Verify authenticated skill owner
+
+            if (
+                req.user.email.toLowerCase() !==
+                exchangeRequest.toEmail.toLowerCase()
+            ) {
+                return res.status(403).json({
+                    message: "Only the skill owner can provide learning content"
+                });
+            }
+
+            // Only accepted requests can receive content
+
             if (exchangeRequest.status !== "accepted") {
                 return res.status(400).json({
                     message: "Learning content can only be provided after accepting the request"
                 });
             }
 
-            // Verify that the content belongs to the correct learner and owner
+            // Verify learner and owner
+
             if (
-                exchangeRequest.fromEmail.toLowerCase() !== learnerEmail.toLowerCase() ||
-                exchangeRequest.toEmail.toLowerCase() !== ownerEmail.toLowerCase()
+                exchangeRequest.fromEmail.toLowerCase() !==
+                    learnerEmail.toLowerCase() ||
+                exchangeRequest.toEmail.toLowerCase() !==
+                    ownerEmail.toLowerCase()
             ) {
                 return res.status(403).json({
                     message: "Learner or skill owner does not match this request"
                 });
             }
 
-            // Verify that the requested skill matches the content
+            // Verify requested skill
+
             if (
                 exchangeRequest.skillWanted.trim().toLowerCase() !==
                 skillName.trim().toLowerCase()
@@ -115,9 +186,12 @@ router.post("/", async (req, res) => {
                 });
             }
 
-            // Create or update content for this exact request
+            // Create or update content for this request
+
             const content = await LearningContent.findOneAndUpdate(
-                { requestId: exchangeRequest._id },
+                {
+                    requestId: exchangeRequest._id
+                },
                 {
                     skillName: exchangeRequest.skillWanted,
                     description,
@@ -143,7 +217,17 @@ router.post("/", async (req, res) => {
             });
         }
 
-        // LEGACY ADMIN LEARNING CONTENT
+
+        // =========================
+        // ADMIN LEARNING CONTENT
+        // =========================
+
+        if (req.user.role !== "admin") {
+            return res.status(403).json({
+                message: "Only administrators can add general learning content"
+            });
+        }
+
         const content = new LearningContent({
             skillName,
             description,
@@ -170,64 +254,131 @@ router.post("/", async (req, res) => {
 });
 
 
+// =========================
 // UPDATE LEARNING CONTENT
-router.put("/:id", async (req, res) => {
-    try {
-        const content = await LearningContent.findByIdAndUpdate(
-            req.params.id,
-            req.body,
-            {
-                new: true,
-                runValidators: true
+// ADMIN ONLY
+// =========================
+
+router.put(
+    "/:id",
+    authenticateUser,
+    requireAdmin,
+    async (req, res) => {
+
+        try {
+
+            // Allow only learning content fields
+
+            const allowedFields = [
+                "skillName",
+                "description",
+                "difficulty",
+                "topics",
+                "videos",
+                "resources"
+            ];
+
+            const updates = {};
+
+            allowedFields.forEach((field) => {
+
+                if (
+                    Object.prototype.hasOwnProperty.call(
+                        req.body,
+                        field
+                    )
+                ) {
+                    updates[field] = req.body[field];
+                }
+
+            });
+
+            const existingContent =
+                await LearningContent.findById(
+                    req.params.id
+                );
+
+            if (!existingContent) {
+                return res.status(404).json({
+                    message: "Learning content not found"
+                });
             }
-        );
 
-        if (!content) {
-            return res.status(404).json({
-                message: "Learning content not found"
+            // Preserve the skill linked to an exchange request
+
+            if (existingContent.requestId) {
+                delete updates.skillName;
+            }
+
+            const content =
+                await LearningContent.findByIdAndUpdate(
+                    req.params.id,
+                    { $set: updates },
+                    {
+                        new: true,
+                        runValidators: true
+                    }
+                );
+
+            if (!content) {
+                return res.status(404).json({
+                    message: "Learning content not found"
+                });
+            }
+
+            res.json({
+                message: "Learning content updated successfully",
+                content
+            });
+
+        } catch (error) {
+            console.log(error);
+
+            res.status(500).json({
+                message: "Failed to update learning content"
             });
         }
-
-        res.json({
-            message: "Learning content updated successfully",
-            content
-        });
-
-    } catch (error) {
-        console.log(error);
-
-        res.status(500).json({
-            message: "Failed to update learning content"
-        });
     }
-});
+);
 
 
+// =========================
 // DELETE LEARNING CONTENT
-router.delete("/:id", async (req, res) => {
-    try {
-        const content = await LearningContent.findByIdAndDelete(
-            req.params.id
-        );
+// ADMIN ONLY
+// =========================
 
-        if (!content) {
-            return res.status(404).json({
-                message: "Learning content not found"
+router.delete(
+    "/:id",
+    authenticateUser,
+    requireAdmin,
+    async (req, res) => {
+
+        try {
+
+            const content =
+                await LearningContent.findByIdAndDelete(
+                    req.params.id
+                );
+
+            if (!content) {
+                return res.status(404).json({
+                    message: "Learning content not found"
+                });
+            }
+
+            res.json({
+                message: "Learning content deleted successfully"
+            });
+
+        } catch (error) {
+            console.log(error);
+
+            res.status(500).json({
+                message: "Failed to delete learning content"
             });
         }
-
-        res.json({
-            message: "Learning content deleted successfully"
-        });
-
-    } catch (error) {
-        console.log(error);
-
-        res.status(500).json({
-            message: "Failed to delete learning content"
-        });
     }
-});
+);
 
 
 module.exports = router;

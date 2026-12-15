@@ -192,12 +192,15 @@ function Requests() {
 
     // LOGOUT
     const handleLogout = () => {
+
         localStorage.removeItem("user");
         localStorage.removeItem("blockReason");
+        localStorage.removeItem("token");
+        localStorage.removeItem("adminLoggedIn");
 
-        navigate("/login");
+        navigate("/login", { replace: true });
+
     };
-
     // LOADING SCREEN
     if (loading) {
         return (

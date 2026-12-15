@@ -148,6 +148,8 @@ function Sidebar() {
                     onClick={() => {
 
                         localStorage.removeItem("user");
+                        localStorage.removeItem("token");
+                        localStorage.removeItem("adminLoggedIn");
 
                         window.location.href = "/login";
 

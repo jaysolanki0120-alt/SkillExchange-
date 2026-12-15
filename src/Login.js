@@ -22,9 +22,21 @@ function Login() {
                 password
             });
 
+            // Verify login response
+            if (!data.token || !data.user) {
+                throw new Error("Invalid login response");
+            }
+
             // Clear previous login information
             localStorage.removeItem("adminLoggedIn");
             localStorage.removeItem("user");
+            localStorage.removeItem("token");
+
+            // Save JWT token
+            localStorage.setItem(
+                "token",
+                data.token
+            );
 
             // Save logged-in user
             localStorage.setItem(
@@ -58,6 +70,7 @@ function Login() {
 
             alert(
                 error.response?.data?.message ||
+                error.message ||
                 "Login failed"
             );
 

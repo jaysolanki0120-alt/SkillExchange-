@@ -1,8 +1,15 @@
+
 const express = require("express");
 const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 
 const router = express.Router();
 const User = require("../models/User");
+
+const {
+    authenticateUser,
+    requireAdmin
+} = require("../middleware/authMiddleware");
 
 const ADMIN_EMAIL = "admin@skillexchange.com";
 
@@ -12,6 +19,7 @@ const ADMIN_EMAIL = "admin@skillexchange.com";
 // =========================
 
 router.post("/register", async (req, res) => {
+
     try {
 
         const {
@@ -21,9 +29,11 @@ router.post("/register", async (req, res) => {
         } = req.body;
 
         if (!name || !email || !password) {
+
             return res.status(400).json({
                 message: "All fields are required"
             });
+
         }
 
         const existingUser =
@@ -32,25 +42,30 @@ router.post("/register", async (req, res) => {
             });
 
         if (existingUser) {
+
             return res.status(400).json({
                 message: "Email already registered"
             });
+
         }
 
         const hashedPassword =
             await bcrypt.hash(password, 10);
 
         const user = new User({
+
             name: name,
             email: email.toLowerCase(),
             password: hashedPassword,
             role: "student",
             blocked: false
+
         });
 
         await user.save();
 
         res.status(201).json({
+
             message: "Registration successful",
 
             user: {
@@ -61,6 +76,7 @@ router.post("/register", async (req, res) => {
                 bio: user.bio,
                 blocked: user.blocked
             }
+
         });
 
     } catch (error) {
@@ -71,7 +87,9 @@ router.post("/register", async (req, res) => {
         res.status(500).json({
             message: "Registration failed"
         });
+
     }
+
 });
 
 
@@ -80,6 +98,7 @@ router.post("/register", async (req, res) => {
 // =========================
 
 router.post("/login", async (req, res) => {
+
     try {
 
         const {
@@ -88,10 +107,11 @@ router.post("/login", async (req, res) => {
         } = req.body;
 
         if (!email || !password) {
+
             return res.status(400).json({
-                message:
-                    "Email and password are required"
+                message: "Email and password are required"
             });
+
         }
 
         const user =
@@ -100,10 +120,11 @@ router.post("/login", async (req, res) => {
             });
 
         if (!user) {
+
             return res.status(401).json({
-                message:
-                    "Invalid email or password"
+                message: "Invalid email or password"
             });
+
         }
 
         const passwordMatch =
@@ -113,19 +134,50 @@ router.post("/login", async (req, res) => {
             );
 
         if (!passwordMatch) {
+
             return res.status(401).json({
-                message:
-                    "Invalid email or password"
+                message: "Invalid email or password"
             });
+
         }
 
         /*
-         * IMPORTANT:
-         * Blocked users are still allowed to login.
+         * Blocked users are still allowed to login
+         * so they can submit unblock requests.
          */
 
+
+        // =========================
+        // GENERATE JWT TOKEN
+        // =========================
+
+        const token = jwt.sign(
+
+            {
+                id: user._id.toString()
+            },
+
+            process.env.JWT_SECRET,
+
+            {
+                algorithm: "HS256",
+
+                expiresIn:
+                    process.env.JWT_EXPIRES_IN || "1d"
+            }
+
+        );
+
+
+        // =========================
+        // LOGIN RESPONSE
+        // =========================
+
         res.json({
+
             message: "Login successful",
+
+            token: token,
 
             user: {
                 id: user._id,
@@ -135,6 +187,7 @@ router.post("/login", async (req, res) => {
                 bio: user.bio,
                 blocked: user.blocked
             }
+
         });
 
     } catch (error) {
@@ -145,40 +198,50 @@ router.post("/login", async (req, res) => {
         res.status(500).json({
             message: "Login failed"
         });
+
     }
+
 });
 
 
 // =========================
 // GET ALL USERS
+// ADMIN ONLY
 // =========================
 
-router.get("/users", async (req, res) => {
-    try {
+router.get(
 
-        const users =
-            await User.find()
-                .select("-password")
-                .sort({
-                    createdAt: -1
-                });
+    "/users",
+    authenticateUser,
+    requireAdmin,
 
-        res.json(users);
+    async (req, res) => {
 
-    } catch (error) {
+        try {
 
-        console.log(
-            "Error fetching users:"
-        );
+            const users =
+                await User.find()
+                    .select("-password")
+                    .sort({
+                        createdAt: -1
+                    });
 
-        console.log(error);
+            res.json(users);
 
-        res.status(500).json({
-            message:
-                "Failed to fetch users"
-        });
+        } catch (error) {
+
+            console.log("Error fetching users:");
+            console.log(error);
+
+            res.status(500).json({
+                message: "Failed to fetch users"
+            });
+
+        }
+
     }
-});
+
+);
 
 
 // =========================
@@ -186,40 +249,63 @@ router.get("/users", async (req, res) => {
 // =========================
 
 router.get(
+
     "/profile/:email",
+    authenticateUser,
+
     async (req, res) => {
 
         try {
 
+            // Students can only access their own profile.
+            // Non-blocked admins can access other profiles.
+
+            if (
+                req.user.email.toLowerCase() !==
+                req.params.email.toLowerCase() &&
+                (
+                    req.user.role !== "admin" ||
+                    req.user.blocked
+                )
+            ) {
+
+                return res.status(403).json({
+                    message: "Access denied"
+                });
+
+            }
+
             const user =
                 await User.findOne({
+
                     email:
                         req.params.email.toLowerCase()
+
                 }).select("-password");
 
             if (!user) {
+
                 return res.status(404).json({
-                    message:
-                        "User not found"
+                    message: "User not found"
                 });
+
             }
 
             res.json(user);
 
         } catch (error) {
 
-            console.log(
-                "Profile Error:"
-            );
-
+            console.log("Get Profile Error:");
             console.log(error);
 
             res.status(500).json({
-                message:
-                    "Failed to fetch profile"
+                message: "Failed to fetch profile"
             });
+
         }
+
     }
+
 );
 
 
@@ -228,69 +314,98 @@ router.get(
 // =========================
 
 router.put(
+
     "/profile/:email",
+    authenticateUser,
+
     async (req, res) => {
 
         try {
+
+            // Users can only update their own profile.
+
+            if (
+                req.user.email.toLowerCase() !==
+                req.params.email.toLowerCase()
+            ) {
+
+                return res.status(403).json({
+                    message:
+                        "You can only update your own profile"
+                });
+
+            }
 
             const {
                 name,
                 bio
             } = req.body;
 
-            const user =
+            const updatedUser =
                 await User.findOneAndUpdate(
+
                     {
                         email:
                             req.params.email.toLowerCase()
                     },
+
                     {
-                        name: name,
-                        bio: bio
+                        $set: {
+                            name: name,
+                            bio: bio
+                        }
                     },
+
                     {
                         new: true,
                         runValidators: true
                     }
+
                 ).select("-password");
 
-            if (!user) {
+            if (!updatedUser) {
+
                 return res.status(404).json({
-                    message:
-                        "User not found"
+                    message: "User not found"
                 });
+
             }
 
             res.json({
-                message:
-                    "Profile updated successfully",
 
-                user: user
+                message: "Profile updated successfully",
+
+                user: updatedUser
+
             });
 
         } catch (error) {
 
-            console.log(
-                "Profile Update Error:"
-            );
-
+            console.log("Update Profile Error:");
             console.log(error);
 
             res.status(500).json({
-                message:
-                    "Failed to update profile"
+                message: "Failed to update profile"
             });
+
         }
+
     }
+
 );
 
 
 // =========================
 // DELETE USER
+// ADMIN ONLY
 // =========================
 
 router.delete(
+
     "/users/:id",
+    authenticateUser,
+    requireAdmin,
+
     async (req, res) => {
 
         try {
@@ -301,21 +416,21 @@ router.delete(
                 );
 
             if (!user) {
+
                 return res.status(404).json({
-                    message:
-                        "User not found"
+                    message: "User not found"
                 });
+
             }
 
             if (
-                user.email.toLowerCase() ===
-                ADMIN_EMAIL
+                user.email.toLowerCase() === ADMIN_EMAIL
             ) {
 
                 return res.status(403).json({
-                    message:
-                        "Admin account cannot be deleted"
+                    message: "Admin account cannot be deleted"
                 });
+
             }
 
             await User.findByIdAndDelete(
@@ -323,33 +438,36 @@ router.delete(
             );
 
             res.json({
-                message:
-                    "User deleted successfully"
+                message: "User deleted successfully"
             });
 
         } catch (error) {
 
-            console.log(
-                "Delete User Error:"
-            );
-
+            console.log("Delete User Error:");
             console.log(error);
 
             res.status(500).json({
-                message:
-                    "Failed to delete user"
+                message: "Failed to delete user"
             });
+
         }
+
     }
+
 );
 
 
 // =========================
 // BLOCK USER
+// ADMIN ONLY
 // =========================
 
 router.put(
+
     "/users/:id/block",
+    authenticateUser,
+    requireAdmin,
+
     async (req, res) => {
 
         try {
@@ -360,21 +478,21 @@ router.put(
                 );
 
             if (!user) {
+
                 return res.status(404).json({
-                    message:
-                        "User not found"
+                    message: "User not found"
                 });
+
             }
 
             if (
-                user.email.toLowerCase() ===
-                ADMIN_EMAIL
+                user.email.toLowerCase() === ADMIN_EMAIL
             ) {
 
                 return res.status(403).json({
-                    message:
-                        "Admin account cannot be blocked"
+                    message: "Admin account cannot be blocked"
                 });
+
             }
 
             user.blocked = true;
@@ -382,33 +500,36 @@ router.put(
             await user.save();
 
             res.json({
-                message:
-                    "User blocked successfully"
+                message: "User blocked successfully"
             });
 
         } catch (error) {
 
-            console.log(
-                "Block User Error:"
-            );
-
+            console.log("Block User Error:");
             console.log(error);
 
             res.status(500).json({
-                message:
-                    "Failed to block user"
+                message: "Failed to block user"
             });
+
         }
+
     }
+
 );
 
 
 // =========================
 // UNBLOCK USER
+// ADMIN ONLY
 // =========================
 
 router.put(
+
     "/users/:id/unblock",
+    authenticateUser,
+    requireAdmin,
+
     async (req, res) => {
 
         try {
@@ -419,10 +540,11 @@ router.put(
                 );
 
             if (!user) {
+
                 return res.status(404).json({
-                    message:
-                        "User not found"
+                    message: "User not found"
                 });
+
             }
 
             user.blocked = false;
@@ -430,24 +552,22 @@ router.put(
             await user.save();
 
             res.json({
-                message:
-                    "User unblocked successfully"
+                message: "User unblocked successfully"
             });
 
         } catch (error) {
 
-            console.log(
-                "Unblock User Error:"
-            );
-
+            console.log("Unblock User Error:");
             console.log(error);
 
             res.status(500).json({
-                message:
-                    "Failed to unblock user"
+                message: "Failed to unblock user"
             });
+
         }
+
     }
+
 );
 
 

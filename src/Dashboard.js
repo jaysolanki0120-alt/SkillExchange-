@@ -137,6 +137,8 @@ function Dashboard() {
     const handleLogout = () => {
 
         localStorage.removeItem("user");
+        localStorage.removeItem("token");
+        localStorage.removeItem("adminLoggedIn");
 
         window.location.href = "/login";
 
